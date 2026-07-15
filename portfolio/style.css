@@ -1,0 +1,38 @@
+/* General image styling */
+img {
+    max-width: 100%;
+    height: auto;
+    display: block;
+}
+
+/* Project image container */
+.project-images {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 20px;
+    margin: 25px 0;
+}
+
+/* Individual project images */
+.project-images img {
+    width: 400px;
+    max-width: 100%;
+    height: auto;
+    border-radius: 12px;
+    object-fit: contain;
+}
+
+/* Image captions if you add them later */
+.image-caption {
+    text-align: center;
+    font-size: 0.9rem;
+    margin-top: 8px;
+    opacity: 0.8;
+}
+
+/* Your upload note section */
+.pd-upload-note {
+    margin-bottom: 15px;
+    font-size: 1rem;
+}

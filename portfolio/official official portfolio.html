@@ -1,0 +1,1373 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Alexandra S. Rivera Méndez | Mechanical Engineer</title>
+<link rel="stylesheet" href="style.css">
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet" />
+<style>
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+:root {
+  --space: #05020f;
+  --space-mid: #0c0620;
+  --space-light: #160d35;
+  --violet: #7c3aed;
+  --accent: #c4b5fd;
+  --gold: #a78bfa;
+  --gold-light: #c4b5fd;
+  --gold-dim: rgba(167,139,250,0.22);
+  --white: #ffffff;
+  --text-bright: #ede9fe;
+  --text-mid: rgba(237,233,254,0.62);
+  --text-muted: rgba(237,233,254,0.32);
+  --border: rgba(167,139,250,0.1);
+  --border-bright: rgba(167,139,250,0.22);
+  --serif: 'Cormorant Garamond', Georgia, serif;
+  --sans: 'DM Sans', system-ui, sans-serif;
+}
+html { scroll-behavior: smooth; }
+body {
+  font-family: var(--sans);
+  font-size: 16px;
+  color: var(--text-bright);
+  background: var(--space);
+  line-height: 1.6;
+  overflow-x: hidden;
+}
+#space-canvas {
+  position: fixed; top: 0; left: 0;
+  width: 100%; height: 100%;
+  z-index: 0; pointer-events: none;
+}
+nav, main, .project-overlay { position: relative; z-index: 1; }
+ 
+/* NAV */
+nav {
+  position: fixed; top: 0; left: 0; right: 0;
+  z-index: 200;
+  background: rgba(5,2,15,0.92);
+  backdrop-filter: blur(14px);
+  border-bottom: 1px solid var(--border);
+  display: flex; align-items: center; justify-content: space-between;
+  padding: 0 5%; height: 60px;
+}
+.nav-logo { font-family: var(--serif); font-size: 1.05rem; font-weight: 500; color: var(--text-bright); letter-spacing: 0.04em; text-decoration: none; }
+.nav-logo span { color: var(--gold-light); }
+.nav-links { display: flex; gap: 2rem; list-style: none; }
+.nav-links a { font-size: 0.75rem; font-weight: 400; letter-spacing: 0.12em; text-transform: uppercase; color: var(--text-mid); text-decoration: none; transition: color 0.2s; }
+.nav-links a:hover { color: var(--gold-light); }
+ 
+/* HERO — centered */
+.hero {
+  min-height: 100vh;
+  display: flex; flex-direction: column;
+  align-items: center; justify-content: center;
+  text-align: center;
+  padding: 80px 5% 4rem;
+  position: relative;
+}
+.hero::after {
+  content: ''; position: absolute; bottom: 0; left: 0; right: 0;
+  height: 200px;
+  background: linear-gradient(to bottom, transparent, var(--space));
+  pointer-events: none;
+}
+.hero-eyebrow {
+  font-size: 0.7rem; font-weight: 400; letter-spacing: 0.22em; text-transform: uppercase;
+  color: var(--accent); margin-bottom: 1.5rem;
+  display: flex; align-items: center; justify-content: center; gap: 0.75rem;
+}
+.hero-eyebrow::before, .hero-eyebrow::after {
+  content: ''; display: inline-block; width: 30px; height: 1px; background: var(--accent); opacity: 0.5;
+}
+.hero-name {
+  font-family: var(--serif); font-size: clamp(3.2rem, 6vw, 5.5rem);
+  font-weight: 400; line-height: 1.0; color: var(--white); margin-bottom: 0.5rem;
+}
+.hero-name em { font-style: italic; color: var(--gold-light); }
+.hero-title {
+  font-size: 0.82rem; font-weight: 300; color: var(--text-mid);
+  margin-bottom: 2rem; letter-spacing: 0.1em; text-transform: uppercase;
+}
+.hero-bio {
+  font-size: 0.95rem; color: var(--text-mid); max-width: 600px;
+  line-height: 1.9; margin: 0 auto 2.5rem;
+}
+.hero-stats {
+  display: flex; gap: 3rem; justify-content: center; margin-bottom: 2.5rem; flex-wrap: wrap;
+}
+.hero-stat { text-align: center; }
+.hero-stat-num { font-family: var(--serif); font-size: 2.6rem; font-weight: 600; color: var(--white); line-height: 1; }
+.hero-stat-num span { color: var(--gold-light); font-size: 1.8rem; }
+.hero-stat-label { font-size: 0.62rem; letter-spacing: 0.14em; text-transform: uppercase; color: var(--text-muted); margin-top: 0.2rem; }
+.hero-stat-divider { width: 1px; background: var(--border-bright); align-self: stretch; }
+.hero-contacts {
+  display: flex; flex-wrap: wrap; gap: 1.2rem; justify-content: center; margin-bottom: 2.5rem;
+}
+.hero-contact-item {
+  display: flex; align-items: center; gap: 0.5rem; font-size: 0.8rem;
+  color: var(--text-muted); text-decoration: none; transition: color 0.2s;
+}
+.hero-contact-item:hover { color: var(--gold-light); }
+.hero-contact-item svg { width: 13px; height: 13px; fill: currentColor; flex-shrink: 0; }
+.hero-cta {
+  display: inline-flex; align-items: center; gap: 0.5rem; background: transparent;
+  border: 1px solid var(--gold); color: var(--gold-light);
+  font-family: var(--sans); font-size: 0.75rem; font-weight: 400;
+  letter-spacing: 0.14em; text-transform: uppercase; padding: 0.8rem 2.2rem;
+  text-decoration: none; transition: background 0.25s, color 0.25s;
+}
+.hero-cta:hover { background: var(--gold); color: var(--space); }
+ 
+/* SECTIONS */
+section { padding: 6rem 8%; position: relative; }
+.section-label {
+  font-size: 0.68rem; font-weight: 400; letter-spacing: 0.2em; text-transform: uppercase;
+  color: var(--accent); margin-bottom: 0.6rem; display: flex; align-items: center; gap: 0.75rem;
+}
+.section-label::before { content: ''; display: inline-block; width: 24px; height: 1px; background: var(--accent); opacity: 0.5; }
+.section-title { font-family: var(--serif); font-size: clamp(2rem, 4vw, 3rem); font-weight: 400; color: var(--white); line-height: 1.1; margin-bottom: 3rem; }
+ 
+/* SKILLS */
+#skills { background: rgba(12,6,32,0.75); }
+.skills-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 1px; background: var(--border); border: 1px solid var(--border); }
+.skill-card { background: rgba(8,4,20,0.92); padding: 1.75rem; transition: background 0.2s; }
+.skill-card:hover { background: rgba(22,13,53,0.85); }
+.skill-card-title { font-size: 0.65rem; font-weight: 500; letter-spacing: 0.16em; text-transform: uppercase; color: var(--gold-light); margin-bottom: 1rem; }
+.skill-tags { display: flex; flex-wrap: wrap; gap: 0.4rem; }
+.skill-tag { font-size: 0.75rem; color: var(--text-mid); background: rgba(255,255,255,0.04); border: 1px solid var(--border); padding: 0.25rem 0.65rem; transition: border-color 0.2s, color 0.2s; }
+.skill-tag:hover { border-color: var(--accent); color: var(--accent); }
+ 
+/* EXPERIENCE */
+#experience { background: transparent; }
+.exp-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 1px; background: var(--border); border: 1px solid var(--border); }
+.exp-item { background: rgba(5,2,15,0.88); padding: 2rem 2.5rem; transition: background 0.2s; }
+.exp-item:hover { background: rgba(22,13,53,0.75); }
+.exp-org { font-size: 0.65rem; font-weight: 400; letter-spacing: 0.16em; text-transform: uppercase; color: var(--gold-light); margin-bottom: 0.4rem; }
+.exp-role { font-family: var(--serif); font-size: 1.25rem; font-weight: 500; color: var(--white); margin-bottom: 0.25rem; line-height: 1.3; }
+.exp-period { font-size: 0.72rem; color: var(--text-muted); margin-bottom: 1rem; letter-spacing: 0.04em; }
+.exp-desc { font-size: 0.85rem; color: var(--text-mid); line-height: 1.8; }
+.exp-item { cursor: pointer; }
+.exp-view-more {
+  margin-top: 1rem; font-size: 0.7rem; letter-spacing: 0.12em; text-transform: uppercase;
+  color: var(--accent); opacity: 0.6; display: flex; align-items: center; gap: 0.4rem;
+  transition: opacity 0.2s;
+}
+.exp-item:hover .exp-view-more { opacity: 1; }
+/* linked project chips inside experience overlays */
+.pd-linked-projects { display: flex; flex-wrap: wrap; gap: 0.5rem; margin-top: 0.75rem; }
+.pd-linked-btn {
+  display: inline-flex; align-items: center; gap: 0.4rem;
+  font-size: 0.72rem; letter-spacing: 0.1em; text-transform: uppercase;
+  color: var(--accent); border: 1px solid var(--border-bright);
+  background: rgba(167,139,250,0.06); padding: 0.4rem 0.9rem;
+  cursor: pointer; transition: background 0.2s, border-color 0.2s;
+}
+.pd-linked-btn:hover { background: rgba(167,139,250,0.14); border-color: var(--accent); }
+ 
+/* PROJECTS GRID */
+#projects { background: rgba(12,6,32,0.5); }
+.projects-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 1px; background: var(--border); border: 1px solid var(--border); }
+.project-card {
+  background: rgba(8,4,20,0.92); padding: 2.25rem 2rem;
+  display: flex; flex-direction: column; transition: background 0.25s;
+  position: relative; overflow: hidden; cursor: pointer;
+}
+.project-card::before {
+  content: ''; position: absolute; top: 0; left: 0; right: 0; height: 1px;
+  background: linear-gradient(90deg, transparent, var(--gold-dim), transparent);
+  opacity: 0; transition: opacity 0.3s;
+}
+.project-card:hover { background: rgba(22,13,53,0.85); }
+.project-card:hover::before { opacity: 1; }
+.project-tag { font-size: 0.65rem; font-weight: 400; letter-spacing: 0.14em; text-transform: uppercase; color: var(--accent); margin-bottom: 1rem; opacity: 0.8; }
+.project-title { font-family: var(--serif); font-size: 1.3rem; font-weight: 500; color: var(--white); margin-bottom: 0.35rem; line-height: 1.3; }
+.project-period { font-size: 0.72rem; color: var(--text-muted); margin-bottom: 1rem; }
+.project-desc { font-size: 0.85rem; color: var(--text-mid); line-height: 1.8; flex: 1; margin-bottom: 1.5rem; }
+.project-results { display: flex; flex-direction: column; gap: 0.45rem; margin-top: auto; padding-top: 1.25rem; border-top: 1px solid var(--border); }
+.project-result { font-size: 0.8rem; color: var(--gold-light); display: flex; align-items: flex-start; gap: 0.5rem; opacity: 0.85; }
+.project-result::before { content: '→'; flex-shrink: 0; margin-top: 0.05em; }
+.project-view-more {
+  margin-top: 1.2rem; font-size: 0.7rem; letter-spacing: 0.12em; text-transform: uppercase;
+  color: var(--accent); opacity: 0.7; display: flex; align-items: center; gap: 0.4rem;
+  transition: opacity 0.2s;
+}
+.project-card:hover .project-view-more { opacity: 1; }
+ 
+/* PROJECT OVERLAY / DETAIL PAGE */
+.project-overlay {
+  position: fixed; inset: 0; z-index: 300;
+  background: rgba(5,2,15,0.0);
+  display: none; align-items: flex-start; justify-content: center;
+  overflow-y: auto;
+  transition: background 0.3s;
+}
+.project-overlay.open { display: flex; background: rgba(5,2,15,0.97); }
+.project-detail {
+  width: 100%; max-width: 900px;
+  margin: 60px auto 4rem;
+  padding: 0 2rem 4rem;
+  animation: slideUp 0.35s ease;
+}
+@keyframes slideUp { from { opacity: 0; transform: translateY(30px); } to { opacity: 1; transform: translateY(0); } }
+.pd-back {
+  display: inline-flex; align-items: center; gap: 0.5rem;
+  font-size: 0.72rem; letter-spacing: 0.12em; text-transform: uppercase;
+  color: var(--text-muted); text-decoration: none; margin-bottom: 3rem;
+  cursor: pointer; transition: color 0.2s; background: none; border: none; padding: 0;
+}
+.pd-back:hover { color: var(--gold-light); }
+.pd-tag { font-size: 0.68rem; letter-spacing: 0.18em; text-transform: uppercase; color: var(--accent); margin-bottom: 0.75rem; }
+.pd-title { font-family: var(--serif); font-size: clamp(2.2rem, 5vw, 3.5rem); font-weight: 400; color: var(--white); line-height: 1.05; margin-bottom: 0.5rem; }
+.pd-subtitle { font-size: 0.85rem; color: var(--text-muted); margin-bottom: 3rem; letter-spacing: 0.04em; }
+.pd-divider { width: 100%; height: 1px; background: var(--border); margin: 2.5rem 0; }
+ 
+/* image placeholder strip */
+.pd-images {
+  display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+  gap: 1px; background: var(--border); margin-bottom: 3rem;
+}
+.pd-img-placeholder {
+  background: rgba(22,13,53,0.6); aspect-ratio: 4/3;
+  display: flex; flex-direction: column; align-items: center; justify-content: center;
+  gap: 0.5rem; color: var(--text-muted); font-size: 0.75rem; letter-spacing: 0.08em;
+}
+.pd-img-placeholder svg { width: 28px; height: 28px; fill: none; stroke: currentColor; stroke-width: 1.5; opacity: 0.4; }
+ 
+.pd-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 2.5rem; margin-bottom: 2.5rem; }
+.pd-section-label { font-size: 0.62rem; font-weight: 500; letter-spacing: 0.18em; text-transform: uppercase; color: var(--gold-light); margin-bottom: 0.75rem; }
+.pd-section-title { font-family: var(--serif); font-size: 1.4rem; color: var(--white); margin-bottom: 0.75rem; }
+.pd-text { font-size: 0.88rem; color: var(--text-mid); line-height: 1.85; }
+.pd-list { list-style: none; display: flex; flex-direction: column; gap: 0.5rem; }
+.pd-list li { font-size: 0.85rem; color: var(--text-mid); padding-left: 1.25rem; position: relative; line-height: 1.65; }
+.pd-list li::before { content: '—'; position: absolute; left: 0; color: var(--gold-dim); }
+.pd-tools { display: flex; flex-wrap: wrap; gap: 0.4rem; }
+.pd-tool-tag { font-size: 0.75rem; color: var(--accent); background: rgba(167,139,250,0.08); border: 1px solid var(--border-bright); padding: 0.25rem 0.7rem; }
+.pd-results-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(180px, 1fr)); gap: 1px; background: var(--border); border: 1px solid var(--border); margin-top: 1rem; }
+.pd-result-card { background: rgba(8,4,20,0.95); padding: 1.5rem; text-align: center; }
+.pd-result-num { font-family: var(--serif); font-size: 2.2rem; font-weight: 600; color: var(--gold-light); line-height: 1; margin-bottom: 0.35rem; }
+.pd-result-label { font-size: 0.7rem; letter-spacing: 0.1em; text-transform: uppercase; color: var(--text-muted); }
+.pd-upload-note {
+  margin-top: 2rem; padding: 1.25rem 1.5rem;
+  border: 1px dashed var(--border-bright); border-radius: 2px;
+  font-size: 0.8rem; color: var(--text-muted); line-height: 1.7;
+  background: rgba(167,139,250,0.04);
+}
+ 
+/* EDUCATION */
+#education { background: transparent; }
+.edu-block { display: grid; grid-template-columns: 2fr 1fr; gap: 4rem; align-items: start; }
+.edu-degree { font-family: var(--serif); font-size: 2rem; font-weight: 400; color: var(--white); margin-bottom: 0.5rem; line-height: 1.2; }
+.edu-uni { font-size: 0.95rem; color: var(--text-mid); margin-bottom: 0.25rem; }
+.edu-detail { font-size: 0.8rem; color: var(--text-muted); margin-bottom: 2rem; }
+.edu-certs-title { font-size: 0.65rem; font-weight: 500; letter-spacing: 0.16em; text-transform: uppercase; color: var(--gold-light); margin-bottom: 0.75rem; }
+.cert-list { list-style: none; display: flex; flex-direction: column; gap: 0.45rem; }
+.cert-list li { font-size: 0.85rem; color: var(--text-mid); padding-left: 1rem; position: relative; }
+.cert-list li::before { content: '—'; position: absolute; left: 0; color: var(--gold); }
+.edu-gpa-card { background: rgba(12,6,32,0.82); border: 1px solid var(--border-bright); padding: 2.5rem; text-align: center; }
+.edu-gpa-num { font-family: var(--serif); font-size: 4rem; font-weight: 600; color: var(--gold-light); line-height: 1; margin-bottom: 0.3rem; }
+.edu-gpa-label { font-size: 0.65rem; letter-spacing: 0.14em; text-transform: uppercase; color: var(--text-muted); }
+ 
+/* CONTACT */
+#contact { background: rgba(12,6,32,0.75); text-align: center; padding: 7rem 8%; }
+#contact .section-label { justify-content: center; }
+#contact .section-title { text-align: center; }
+.contact-sub { font-size: 0.92rem; color: var(--text-mid); max-width: 480px; margin: -1.5rem auto 3rem; line-height: 1.9; }
+.contact-links { display: flex; justify-content: center; flex-wrap: wrap; gap: 0.75rem; }
+.contact-link { display: inline-flex; align-items: center; gap: 0.5rem; border: 1px solid var(--border-bright); color: var(--text-mid); font-size: 0.8rem; letter-spacing: 0.04em; padding: 0.75rem 1.5rem; text-decoration: none; transition: border-color 0.2s, color 0.2s; }
+.contact-link:hover { border-color: var(--gold-light); color: var(--gold-light); }
+.contact-link svg { width: 13px; height: 13px; fill: currentColor; }
+footer { background: #020108; color: var(--text-muted); text-align: center; font-size: 0.72rem; letter-spacing: 0.06em; padding: 1.5rem; position: relative; z-index: 1; }
+ 
+@media (max-width: 768px) {
+  .nav-links { gap: 1.2rem; }
+  .hero { padding: 80px 6% 3rem; }
+  .hero-stats { gap: 1.5rem; }
+  .hero-stat-divider { display: none; }
+  section { padding: 4rem 6%; }
+  .exp-grid { grid-template-columns: 1fr; }
+  .edu-block { grid-template-columns: 1fr; }
+  .edu-gpa-card { display: none; }
+  .projects-grid { grid-template-columns: 1fr; }
+  .pd-grid { grid-template-columns: 1fr; }
+  .project-detail { margin: 60px auto 2rem; padding: 0 1.25rem 3rem; }
+}
+</style>
+</head>
+<body>
+<canvas id="space-canvas"></canvas>
+ 
+<nav>
+  <a href="#" class="nav-logo" onclick="closeAllOverlays()">Alexandra <span>Rivera Méndez</span></a>
+  <ul class="nav-links">
+    <li><a href="#skills" onclick="closeAllOverlays()">Skills</a></li>
+    <li><a href="#experience" onclick="closeAllOverlays()">Experience</a></li>
+    <li><a href="#projects" onclick="closeAllOverlays()">Projects</a></li>
+    <li><a href="#education" onclick="closeAllOverlays()">Education</a></li>
+    <li><a href="#contact" onclick="closeAllOverlays()">Contact</a></li>
+  </ul>
+</nav>
+ 
+<!-- PROJECT OVERLAYS -->
+<div class="project-overlay" id="overlay-wem">
+  <div class="project-detail">
+    <button class="pd-back" onclick="closeOverlay('overlay-wem')">← Back to Projects</button>
+    <div class="pd-tag">L3Harris Technologies · Palm Bay, FL · Summer 2025</div>
+    <h1 class="pd-title">WEM Work Streamlining</h1>
+    <p class="pd-subtitle">Wideband Element Module Rework Optimization</p>
+
+    <div class="pd-images">
+        <div class="pd-img-placeholder"><img src="images/vibe test example.png" alt="Vibe Test"></div>
+	<div class="pd-img-placeholder"><img src="images/example for website.png" alt="Website example"></div>
+	<div class="pd-img-placeholder"><img src="images/pind test set up.png" alt="PIND test setup"></div>
+    </div>
+    <div class="pd-grid">
+      <div>
+        <div class="pd-section-label">Context & Problem</div>
+        <p class="pd-text">The Wideband Element Module (WEM) rework process at L3Harris suffered from inefficient workflows, poor progress visibility, and inconsistent task sequencing. This lead to hardware mishandling, poor communication between multidisciplinary teams, decreased operational throughput, and longer turnaround times. The team was producing only 3 units per week, with no standardized tracking system in place and limited visibility into project progress.</p>
+      </div>
+      <div>
+        <div class="pd-section-label">My Role</div>
+        <p class="pd-text">Working alongside Bailey Vincer, we developed a standardized tracking system from the ground up to improve visibility throughout the rework process. I designed the WOFT cards to provide a clear method for tracking each unit through every stage of testing and rework, making it easier for team members to coordinate tasks and monitor progress. I also trained new personnel on the program's testing equipment and procedures, identified opportunities to perform operations in parallel, and supported hands-on laboratory testing to help maintain continuous progress throughout the rework cycle.</p>
+      </div>
+    </div>
+    <div class="pd-divider"></div>
+    <div class="pd-grid">
+      <div>
+        <div class="pd-section-label">Process & Design</div>
+        <ul class="pd-list">
+          <li>Designed a daily-updated workflow tracking table documenting each WEM's last known location and procedure status</li>
+          <li>Created a Work Operation Flow Template (WOFT) card to clearly communicate sequential and parallel processes</li>
+          <li>Identified operations that could be performed simultaneously to maximize throughput</li>
+          <li>Trained incoming hires on procedures and the new documentation system</li>
+          <li>Supported hands-on testing: profilometry, PIND testing, mechanical inspections, Keyence imaging, and vibration preparations</li>
+        </ul>
+      </div>
+      <div>
+        <div class="pd-section-label">Tools & Skills Used</div>
+        <div class="pd-tools">
+          <span class="pd-tool-tag">Profilometry</span>
+          <span class="pd-tool-tag">PIND Testing</span>
+          <span class="pd-tool-tag">Keyence Imaging</span>
+          <span class="pd-tool-tag">Mechanical Inspection</span>
+          <span class="pd-tool-tag">Workflow Design</span>
+          <span class="pd-tool-tag">Process Documentation</span>
+          <span class="pd-tool-tag">Team Training</span>
+          <span class="pd-tool-tag">ESD Handling</span>
+          <span class="pd-tool-tag">cross-discipline communication</span>
+        </div>
+      </div>
+    </div>
+    <div class="pd-divider"></div>
+    <div class="pd-section-label">Quantifiable Results</div>
+    <div class="pd-results-grid">
+      <div class="pd-result-card"><div class="pd-result-num">39</div><div class="pd-result-label">WEM Units Released</div></div>
+      <div class="pd-result-card"><div class="pd-result-num">3×</div><div class="pd-result-label">Weekly Output Tripled (3 → 10–15 units)</div></div>
+      <div class="pd-result-card"><div class="pd-result-num">↓</div><div class="pd-result-label">Reduced Human Error via Standardization</div></div>
+    </div>
+    <div class="pd-upload-note">📸 
+    </div>
+      <div class="project-images">
+        <img src="images/keyence image.png" alt="Keyence Image">
+        <img src="images/profilometry test.png" alt="Profilometry Test">
+        <img src="images/example for website.png" alt="ESD Lab">
+        <img src="images/pind test set up.png" alt="PIND Test Set-Up">
+        <img src="images/pind software img.png" alt="PIND Software">
+	<img src="images/height gage.png" alt="Height Gage" style="height: 270px; width: auto;">
+      </div>
+    </div>
+</div>
+ 
+<div class="project-overlay" id="overlay-atpqtp">
+  <div class="project-detail">
+    <button class="pd-back" onclick="closeOverlay('overlay-atpqtp')">← Back to Projects</button>
+    <div class="pd-tag">L3Harris Technologies · Palm Bay, FL · Summer 2025</div>
+    <h1 class="pd-title">ATP/QTP Documentation</h1>
+    <p class="pd-subtitle">DC Motor Cost Reduction Initiative — Unfurlable Rib Reflector Satellite</p>
+    <div class="pd-images">
+      <div class="pd-img-placeholder"><svg viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="8.5" cy="8.5" r="1.5"/><polyline points="21 15 16 10 5 21"/></svg>Add image here</div>
+      <div class="pd-img-placeholder"><svg viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="8.5" cy="8.5" r="1.5"/><polyline points="21 15 16 10 5 21"/></svg>Add image here</div>
+    </div>
+    <div class="pd-grid">
+      <div>
+        <div class="pd-section-label">Context & Problem</div>
+        <p class="pd-text">The DC motor used in an unfurlable rib reflector satellite had a production cost of approximately $200K per unit — primarily driven by legacy test procedures that included redundant steps no longer technically justified. Separating necessary verification steps from outdated operations required rigorous engineering judgment.</p>
+      </div>
+      <div>
+        <div class="pd-section-label">My Role</div>
+        <p class="pd-text">I supported IRAD cost-reduction efforts by reviewing and comparing test requirements against existing operations, identifying redundant steps, and creating streamlined Acceptance & Qualification Test Procedures (ATP/QTP) that aligned strictly with required verification criteria without compromising mission integrity.</p>
+      </div>
+    </div>
+    <div class="pd-divider"></div>
+    <div class="pd-grid">
+      <div>
+        <div class="pd-section-label">Process & Design</div>
+        <ul class="pd-list">
+          <li>Reviewed all existing test procedures and mapped each step against formal requirements</li>
+          <li>Distinguished between truly required verification steps and legacy operations no longer technically justified</li>
+          <li>Created ATP/QTP documentation eliminating redundant operations while maintaining compliance</li>
+          <li>Balanced cost reduction with technical integrity through rigorous engineering evaluation</li>
+          <li>Ensured requirement traceability was preserved throughout all documentation changes</li>
+        </ul>
+      </div>
+      <div>
+        <div class="pd-section-label">Tools & Skills Used</div>
+        <div class="pd-tools">
+          <span class="pd-tool-tag">CAMEO</span>
+          <span class="pd-tool-tag">DOORS</span>
+          <span class="pd-tool-tag">MBSE</span>
+          <span class="pd-tool-tag">Requirement Traceability</span>
+          <span class="pd-tool-tag">Test Engineering</span>
+          <span class="pd-tool-tag">Technical Writing</span>
+          <span class="pd-tool-tag">Systems Engineering</span>
+        </div>
+      </div>
+    </div>
+    <div class="pd-divider"></div>
+    <div class="pd-section-label">Quantifiable Results</div>
+    <div class="pd-results-grid">
+      <div class="pd-result-card"><div class="pd-result-num">95%</div><div class="pd-result-label">Cost Reduction in DC Motor Production</div></div>
+      <div class="pd-result-card"><div class="pd-result-num">$10K</div><div class="pd-result-label">New Unit Cost (down from ~$200K)</div></div>
+    </div>
+    <div class="pd-upload-note">📸 <strong>Add your images:</strong> Satellite reflector photos, ATP/QTP document screenshots, or the unfurlable rib reflector imagery from your project sheets.</div>
+  </div>
+</div>
+ 
+<div class="project-overlay" id="overlay-motormount">
+  <div class="project-detail">
+    <button class="pd-back" onclick="closeOverlay('overlay-motormount')">← Back to Projects</button>
+    <div class="pd-tag">DRACO Rocketry Team UPRM · NASA USLI · May 2025 – Present</div>
+    <h1 class="pd-title">Motor Mount Design</h1>
+    <p class="pd-subtitle">First Removable-Fin Motor Mount — 3D Printed Components</p>
+    <div class="pd-images">
+      <div class="pd-img-placeholder"><svg viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="8.5" cy="8.5" r="1.5"/><polyline points="21 15 16 10 5 21"/></svg>Add image here</div>
+      <div class="pd-img-placeholder"><svg viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="8.5" cy="8.5" r="1.5"/><polyline points="21 15 16 10 5 21"/></svg>Add image here</div>
+      <div class="pd-img-placeholder"><svg viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="8.5" cy="8.5" r="1.5"/><polyline points="21 15 16 10 5 21"/></svg>Add image here</div>
+    </div>
+    <div class="pd-grid">
+      <div>
+        <div class="pd-section-label">Context & Problem</div>
+        <p class="pd-text">Previous motor mount iterations required drilling into the airframe during assembly, which risked damaging the fins and reduced structural reliability. The goal was to design a versatile, cost-effective motor mount that allowed fully removable fins without structurally compromising them during manufacturing.</p>
+      </div>
+      <div>
+        <div class="pd-section-label">My Role</div>
+        <p class="pd-text">I led the full design-to-test cycle: developed a decision matrix for material selection, modeled the mount in SolidWorks, validated it through ANSYS Mechanical stress and deformation simulations, simplified geometry for DFM, worked with multiple slicers for 3D printing, and oversaw successful flight testing.</p>
+      </div>
+    </div>
+    <div class="pd-divider"></div>
+    <div class="pd-grid">
+      <div>
+        <div class="pd-section-label">Process & Design</div>
+        <ul class="pd-list">
+          <li>Built a decision matrix to evaluate optimal materials and design configurations for subcomponents</li>
+          <li>Modeled the full motor mount assembly in SolidWorks with removable fin interface</li>
+          <li>Ran ANSYS Mechanical stress and deformation simulations under best/worst-case impact loads</li>
+          <li>Pre-designed drill holes into 3D-printed piece to eliminate airframe damage during assembly</li>
+          <li>Applied DFM principles to reduce geometry complexity and improve print reliability</li>
+          <li>Gained hands-on experience with multiple slicers accounting for printer-specific tolerance discrepancies</li>
+        </ul>
+      </div>
+      <div>
+        <div class="pd-section-label">Tools & Skills Used</div>
+        <div class="pd-tools">
+          <span class="pd-tool-tag">SolidWorks</span>
+          <span class="pd-tool-tag">ANSYS Mechanical</span>
+          <span class="pd-tool-tag">OpenRocket</span>
+          <span class="pd-tool-tag">FEA Simulation</span>
+          <span class="pd-tool-tag">3D Printing / Slicers</span>
+          <span class="pd-tool-tag">Design for Manufacturing</span>
+          <span class="pd-tool-tag">Decision Matrix</span>
+          <span class="pd-tool-tag">Structural Analysis</span>
+        </div>
+      </div>
+    </div>
+    <div class="pd-divider"></div>
+    <div class="pd-section-label">Quantifiable Results</div>
+    <div class="pd-results-grid">
+      <div class="pd-result-card"><div class="pd-result-num">✓</div><div class="pd-result-label">First Removable-Fin Mount in Team History</div></div>
+      <div class="pd-result-card"><div class="pd-result-num">0</div><div class="pd-result-label">Fin Damage Events During Manufacturing</div></div>
+      <div class="pd-result-card"><div class="pd-result-num">3/3</div><div class="pd-result-label">Survived Ignition, Flight & Recovery</div></div>
+    </div>
+    <div class="pd-upload-note">📸 <strong>Add your images:</strong> SolidWorks render, ANSYS deformation plot, 3D printed parts, and flight photos from your project sheets.</div>
+  </div>
+</div>
+ 
+<div class="project-overlay" id="overlay-gmat-angle">
+  <div class="project-detail">
+    <button class="pd-back" onclick="closeOverlay('overlay-gmat-angle')">← Back to Projects</button>
+    <div class="pd-tag">L3Harris Technologies · Colorado Springs, CO · Summer 2024</div>
+    <h1 class="pd-title">GMAT Script — Angle Constraints</h1>
+    <p class="pd-subtitle">Satellite Lighting Constraint & Mission Analysis</p>
+    <div class="pd-images">
+      <div class="pd-img-placeholder"><svg viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="8.5" cy="8.5" r="1.5"/><polyline points="21 15 16 10 5 21"/></svg>Add image here</div>
+      <div class="pd-img-placeholder"><svg viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="8.5" cy="8.5" r="1.5"/><polyline points="21 15 16 10 5 21"/></svg>Add image here</div>
+    </div>
+    <div class="pd-grid">
+      <div>
+        <div class="pd-section-label">Context & Problem</div>
+        <p class="pd-text">The team needed to evaluate how changes to initial orbital conditions affected lighting constraint availability for satellite vehicle configurations — a critical factor in mission planning. The existing workflow relied on AGI STK, which carried significant licensing costs. Transitioning to open-source GMAT required building mission scripts from scratch.</p>
+      </div>
+      <div>
+        <div class="pd-section-label">My Role</div>
+        <p class="pd-text">I generated six GMAT scenarios to analyze how different initial conditions affected critical mission parameters, analyzed solar exclusion angles, minimum lighting requirements, pointing accuracy, and moon exclusion angle constraints, and delivered parameters directly to the mission team.</p>
+      </div>
+    </div>
+    <div class="pd-divider"></div>
+    <div class="pd-grid">
+      <div>
+        <div class="pd-section-label">Process & Design</div>
+        <ul class="pd-list">
+          <li>Studied and applied orbital mechanics equations to validate spacecraft pointing direction constraints</li>
+          <li>Developed six GMAT simulation scenarios across varied initial condition parameters</li>
+          <li>Analyzed solar exclusion angle, minimum lighting, pointing accuracy, and moon exclusion angle</li>
+          <li>Validated results against mission requirements and documented findings for the team</li>
+          <li>Contributed to the broader STK → GMAT transition effort reducing licensing costs</li>
+        </ul>
+      </div>
+      <div>
+        <div class="pd-section-label">Tools & Skills Used</div>
+        <div class="pd-tools">
+          <span class="pd-tool-tag">GMAT</span>
+          <span class="pd-tool-tag">AGI STK</span>
+          <span class="pd-tool-tag">Orbital Mechanics</span>
+          <span class="pd-tool-tag">Mission Analysis</span>
+          <span class="pd-tool-tag">Script Development</span>
+          <span class="pd-tool-tag">Lighting Constraint Analysis</span>
+        </div>
+      </div>
+    </div>
+    <div class="pd-divider"></div>
+    <div class="pd-section-label">Quantifiable Results</div>
+    <div class="pd-results-grid">
+      <div class="pd-result-card"><div class="pd-result-num">6</div><div class="pd-result-label">GMAT Scenarios Generated</div></div>
+      <div class="pd-result-card"><div class="pd-result-num">~$10K</div><div class="pd-result-label">Cost Savings via STK→GMAT Transition</div></div>
+    </div>
+    <div class="pd-upload-note">📸 <strong>Add your images:</strong> GMAT orbit visualizations and world map screenshots from your project sheets.</div>
+  </div>
+</div>
+ 
+<div class="project-overlay" id="overlay-linkbudget">
+  <div class="project-detail">
+    <button class="pd-back" onclick="closeOverlay('overlay-linkbudget')">← Back to Projects</button>
+    <div class="pd-tag">L3Harris Technologies · Colorado Springs, CO · Summer 2024</div>
+    <h1 class="pd-title">GMAT Link Budget Script</h1>
+    <p class="pd-subtitle">Satellite-to-Ground Communication Feasibility Analysis</p>
+    <div class="pd-images">
+      <div class="pd-img-placeholder"><svg viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="8.5" cy="8.5" r="1.5"/><polyline points="21 15 16 10 5 21"/></svg>Add image here</div>
+      <div class="pd-img-placeholder"><svg viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="8.5" cy="8.5" r="1.5"/><polyline points="21 15 16 10 5 21"/></svg>Add image here</div>
+    </div>
+    <div class="pd-grid">
+      <div>
+        <div class="pd-section-label">Context & Problem</div>
+        <p class="pd-text">Ensuring reliable communication between a spacecraft and its ground station requires a detailed link budget — a calculation of all signal gains and losses across the communication chain. Building this as a reusable GMAT script allowed the team to validate satellite communication feasibility and accelerate future mission planning cycles.</p>
+      </div>
+      <div>
+        <div class="pd-section-label">My Role</div>
+        <p class="pd-text">I developed a GMAT script that constructs a comprehensive link budget by defining spacecraft parameters, propagating the orbit, and calculating the losses and gains associated with each segment of the satellite-to-ground communication path.</p>
+      </div>
+    </div>
+    <div class="pd-divider"></div>
+    <div class="pd-grid">
+      <div>
+        <div class="pd-section-label">Process & Design</div>
+        <ul class="pd-list">
+          <li>Defined spacecraft parameters (mass, drag coefficient, SRP area, initial orbital state) in GMAT</li>
+          <li>Propagated spacecraft orbit and modeled ground station contact windows</li>
+          <li>Calculated free-space path loss, atmospheric attenuation, antenna gains, and received power</li>
+          <li>Validated communication link feasibility across multiple orbital passes</li>
+          <li>Documented script architecture for team reuse across future missions</li>
+        </ul>
+      </div>
+      <div>
+        <div class="pd-section-label">Tools & Skills Used</div>
+        <div class="pd-tools">
+          <span class="pd-tool-tag">GMAT</span>
+          <span class="pd-tool-tag">Link Budget Analysis</span>
+          <span class="pd-tool-tag">Orbital Mechanics</span>
+          <span class="pd-tool-tag">RF Systems</span>
+          <span class="pd-tool-tag">Script Automation</span>
+          <span class="pd-tool-tag">Communication Systems</span>
+        </div>
+      </div>
+    </div>
+    <div class="pd-divider"></div>
+    <div class="pd-section-label">Quantifiable Results</div>
+    <div class="pd-results-grid">
+      <div class="pd-result-card"><div class="pd-result-num">>$50K</div><div class="pd-result-label">Total STK→GMAT Transition Savings</div></div>
+      <div class="pd-result-card"><div class="pd-result-num">✓</div><div class="pd-result-label">Validated Satellite Communication Feasibility</div></div>
+    </div>
+    <div class="pd-upload-note">📸 <strong>Add your images:</strong> GMAT script code screenshots and the sync status box / script output from your project sheets.</div>
+  </div>
+</div>
+ 
+<div class="project-overlay" id="overlay-3dscanner">
+  <div class="project-detail">
+    <button class="pd-back" onclick="closeOverlay('overlay-3dscanner')">← Back to Projects</button>
+    <div class="pd-tag">Human Centered Design Lab · UPRM · May 2024 – May 2025</div>
+    <h1 class="pd-title">3D Scanner — FSAE Parts</h1>
+    <p class="pd-subtitle">CAD-to-Manufacture Discrepancy Analysis</p>
+    <div class="pd-images">
+      <div class="pd-img-placeholder"><svg viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="8.5" cy="8.5" r="1.5"/><polyline points="21 15 16 10 5 21"/></svg>Add image here</div>
+      <div class="pd-img-placeholder"><svg viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="8.5" cy="8.5" r="1.5"/><polyline points="21 15 16 10 5 21"/></svg>Add image here</div>
+      <div class="pd-img-placeholder"><svg viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="8.5" cy="8.5" r="1.5"/><polyline points="21 15 16 10 5 21"/></svg>Add image here</div>
+    </div>
+    <div class="pd-grid">
+      <div>
+        <div class="pd-section-label">Context & Problem</div>
+        <p class="pd-text">The FSAE team needed a reliable method to evaluate discrepancies between their CAD models and the actual manufactured parts — a critical quality control step for competition vehicle components. Finding the optimal scanning strategy for complex geometries with limited documentation presented a key challenge.</p>
+      </div>
+      <div>
+        <div class="pd-section-label">My Role</div>
+        <p class="pd-text">As a volunteer in the Human Centered Design Lab, I operated the Calibry 3D scanner, conducted dimensional comparison analysis between scanned point cloud data and the original CAD geometry, and developed documentation of best scanning strategies for future volunteers to replicate.</p>
+      </div>
+    </div>
+    <div class="pd-divider"></div>
+    <div class="pd-grid">
+      <div>
+        <div class="pd-section-label">Process & Design</div>
+        <ul class="pd-list">
+          <li>Operated the Calibry 3D Scanner to capture high-resolution geometry of FSAE vehicle parts</li>
+          <li>Conducted dimensional comparison between scanned point cloud data and CAD geometry</li>
+          <li>Researched and tested multiple scanning strategies to find optimal positioning and preparation methods</li>
+          <li>Documented findings and scanning procedures to accelerate future research iterations</li>
+          <li>Identified and quantified CAD-to-manufacturing discrepancies for the design team</li>
+        </ul>
+      </div>
+      <div>
+        <div class="pd-section-label">Tools & Skills Used</div>
+        <div class="pd-tools">
+          <span class="pd-tool-tag">Calibry 3D Scanner</span>
+          <span class="pd-tool-tag">Point Cloud Analysis</span>
+          <span class="pd-tool-tag">SolidWorks</span>
+          <span class="pd-tool-tag">Dimensional Inspection</span>
+          <span class="pd-tool-tag">Quality Control</span>
+          <span class="pd-tool-tag">Technical Documentation</span>
+        </div>
+      </div>
+    </div>
+    <div class="pd-divider"></div>
+    <div class="pd-section-label">Quantifiable Results</div>
+    <div class="pd-results-grid">
+      <div class="pd-result-card"><div class="pd-result-num">↑</div><div class="pd-result-label">Improved Dimensional Inspection Accuracy</div></div>
+      <div class="pd-result-card"><div class="pd-result-num">↓</div><div class="pd-result-label">Reduced CAD-to-Manufacturing Mismatches</div></div>
+      <div class="pd-result-card"><div class="pd-result-num">✓</div><div class="pd-result-label">Documentation Created for Future Volunteers</div></div>
+    </div>
+    <div class="pd-upload-note">📸 <strong>Add your images:</strong> 3D scanned part renders, the Calibry scanner photos, and comparison overlays from your project sheets.</div>
+  </div>
+</div>
+ 
+<main>
+<!-- HERO -->
+<section class="hero" id="home">
+  <p class="hero-eyebrow">Mechanical Engineering Portfolio</p>
+  <h1 class="hero-name">Alexandra S.<br><em>Rivera Méndez</em></h1>
+  <p class="hero-title">Mechanical Engineering · University of Puerto Rico – Mayagüez</p>
+  <p class="hero-bio">Space enthusiast with test and systems engineering experience at L3Harris Technologies in aerospace hardware testing, satellite mission analysis, requirement verification and workflow optimization. Former Captain and Launch Vehicle Lead, currently Co-Captain, of the DRACO Rocketry Team for NASA USLI competition.</p>
+  <div class="hero-stats">
+  </div>
+  <div class="hero-contacts">
+    <a href="mailto:alexandra.rivera58@upr.edu" class="hero-contact-item">
+      <svg viewBox="0 0 24 24"><path d="M20 4H4c-1.1 0-2 .9-2 2v12c0 1.1.9 2 2 2h16c1.1 0 2-.9 2-2V6c0-1.1-.9-2-2-2zm0 4-8 5-8-5V6l8 5 8-5v2z"/></svg>
+      alexandra.rivera58@upr.edu
+    </a>
+    <a href="https://www.linkedin.com/in/alexandra-rivera-m" target="_blank" class="hero-contact-item">
+      <svg viewBox="0 0 24 24"><path d="M20.447 20.452h-3.554v-5.569c0-1.328-.027-3.037-1.852-3.037-1.853 0-2.136 1.445-2.136 2.939v5.667H9.351V9h3.414v1.561h.046c.477-.9 1.637-1.85 3.37-1.85 3.601 0 4.267 2.37 4.267 5.455v6.286zM5.337 7.433a2.062 2.062 0 0 1-2.063-2.065 2.064 2.064 0 1 1 2.063 2.065zm1.782 13.019H3.555V9h3.564v11.452zM22.225 0H1.771C.792 0 0 .774 0 1.729v20.542C0 23.227.792 24 1.771 24h20.451C23.2 24 24 23.227 24 22.271V1.729C24 .774 23.2 0 22.222 0h.003z"/></svg>
+      www.linkedin.com/in/riveralexandra
+    </a>
+    <a href="tel:9394390426" class="hero-contact-item">
+      <svg viewBox="0 0 24 24"><path d="M6.6 10.8c1.4 2.8 3.8 5.1 6.6 6.6l2.2-2.2c.3-.3.7-.4 1-.2 1.1.4 2.3.6 3.6.6.6 0 1 .4 1 1V20c0 .6-.4 1-1 1-9.4 0-17-7.6-17-17 0-.6.4-1 1-1h3.5c.6 0 1 .4 1 1 0 1.3.2 2.5.6 3.6.1.3 0 .7-.2 1L6.6 10.8z"/></svg>
+      (939) 439-0426
+    </a>
+  </div>
+  <a href="#projects" class="hero-cta">View Projects ↓</a>
+</section>
+ 
+<!-- SKILLS -->
+<section id="skills">
+  <p class="section-label">Capabilities</p>
+  <h2 class="section-title">Skills & Tools</h2>
+  <div class="skills-grid">
+    <div class="skill-card"><div class="skill-card-title">Engineering Software</div><div class="skill-tags"><span class="skill-tag">SolidWorks</span><span class="skill-tag">ANSYS Mechanical</span><span class="skill-tag">AGI STK</span><span class="skill-tag">GMAT</span><span class="skill-tag">OpenRocket</span><span class="skill-tag">CAMEO</span><span class="skill-tag">DOORS</span></div></div>
+    <div class="skill-card"><div class="skill-card-title">Programming & Data</div><div class="skill-tags"><span class="skill-tag">Python</span><span class="skill-tag">MATLAB</span><span class="skill-tag">Script Automation</span><span class="skill-tag">Microsoft Suite</span></div></div>
+    <div class="skill-card"><div class="skill-card-title">Engineering Domains</div><div class="skill-tags"><span class="skill-tag">Orbital Mechanics</span><span class="skill-tag">FEA & CFD</span><span class="skill-tag">Systems Engineering</span><span class="skill-tag">MBSE</span><span class="skill-tag">Design for Manufacturing</span><span class="skill-tag">3D Scanning</span></div></div>
+    <div class="skill-card"><div class="skill-card-title">Lab & Testing</div><div class="skill-tags"><span class="skill-tag">Profilometry</span><span class="skill-tag">PIND Testing</span><span class="skill-tag">Keyence Imaging</span><span class="skill-tag">Mechanical Inspection</span><span class="skill-tag">ESD Handling</span><span class="skill-tag">Calibry 3D Scanner</span></div></div>
+    <div class="skill-card"><div class="skill-card-title">Certifications</div><div class="skill-tags"><span class="skill-tag">AGI STK Level 1</span><span class="skill-tag">AGI STK Level 2</span><span class="skill-tag">Microsoft Specialist</span></div></div>
+    <div class="skill-card"><div class="skill-card-title">Languages</div><div class="skill-tags"><span class="skill-tag">English (Fluent)</span><span class="skill-tag">Spanish (Native)</span></div></div>
+  </div>
+</section>
+ 
+<!-- EXPERIENCE -->
+<section id="experience">
+  <p class="section-label">Career</p>
+  <h2 class="section-title">Experience</h2>
+  <div class="exp-grid">
+    <div class="exp-item" onclick="openOverlay('overlay-exp-l3harris25')"><div class="exp-org">L3Harris Technologies · Palm Bay, FL</div><div class="exp-role">Systems Engineer Intern</div><div class="exp-period">Summer 2025</div><div class="exp-desc">Supported IRAD cost-reduction efforts by creating ATP/QTP documentation. Streamlined WEM rework process, releasing 39 units. Developed MBSE system-level requirements using CAMEO & DOORS. Assisted with profilometry, PIND testing, and Keyence imaging.</div><div class="exp-view-more">View full experience →</div></div>
+    <div class="exp-item" onclick="openOverlay('overlay-exp-l3harris24')"><div class="exp-org">L3Harris Technologies · Colorado Springs, CO</div><div class="exp-role">Systems Engineer Intern</div><div class="exp-period">Summer 2024</div><div class="exp-desc">Analyzed lighting constraints and vehicle configurations using GMAT scripts. Developed a comprehensive link budget for satellite communication. Contributed to the STK-to-GMAT transition, reducing company costs by over $50K.</div><div class="exp-view-more">View full experience →</div></div>
+    <div class="exp-item" onclick="openOverlay('overlay-exp-draco')"><div class="exp-org">DRACO Rocketry Team UPRM · NASA USLI</div><div class="exp-role">Captain, Co-Captain & LV Lead</div><div class="exp-period">May 2024 – Present</div><div class="exp-desc">Led design, FEA & CFD simulations, and manufacturing of all external rocket components. As Captain, managed competition milestones, conducted pre-flight inspections, and mentored team members.</div><div class="exp-view-more">View full experience →</div></div>
+    <div class="exp-item" onclick="openOverlay('overlay-exp-l3harris-pt')"><div class="exp-org">L3Harris Technologies (Part-Time)</div><div class="exp-role">Systems Engineer</div><div class="exp-period">August 2024 – Present</div><div class="exp-desc">Strengthened STK knowledge completing both Level 1 and Level 2 certifications. Deepened understanding of orbital mechanics and satellite mission planning.</div><div class="exp-view-more">View full experience →</div></div>
+    <div class="exp-item" onclick="openOverlay('overlay-exp-hcdl')"><div class="exp-org">Human Centered Design Lab · UPRM</div><div class="exp-role">Volunteer</div><div class="exp-period">May 2024 – May 2025</div><div class="exp-desc">Operated the Calibry 3D scanner to evaluate CAD-to-manufacture discrepancies for FSAE vehicle parts. Researched and documented optimized scanning strategies.</div><div class="exp-view-more">View full experience →</div></div>
+    <div class="exp-item" onclick="openOverlay('overlay-exp-cre')"><div class="exp-org">CRE – R&D Division · FSAE Team UPRM</div><div class="exp-role">Research Member</div><div class="exp-period">August 2023 – January 2024</div><div class="exp-desc">Conducted research on Electric FSAE vehicle battery requirements for ICE-to-EV conversion. Produced weekly progress reports and standardized operating procedures.</div><div class="exp-view-more">View full experience →</div></div>
+  </div>
+</section>
+ 
+<!-- PROJECTS -->
+<section id="projects">
+  <p class="section-label">Work</p>
+  <h2 class="section-title">Featured Projects</h2>
+  <div class="projects-grid">
+    <div class="project-card" onclick="openOverlay('overlay-wem')">
+      <div class="project-tag">L3Harris · Summer 2025</div>
+      <div class="project-title">WEM Work Streamlining</div>
+      <div class="project-period">Wideband Element Module Rework Optimization</div>
+      <div class="project-desc">Streamlined the WEM rework process to reduce turnaround time and improve workflow consistency. Designed workflow tracking tools, created WOFT cards, trained new hires, and optimized task sequencing for parallel operations.</div>
+      <div class="project-results">
+        <div class="project-result">Released 39 WEM units for Rework Operations</div>
+        <div class="project-result">Tripled weekly output (3 → 10–15 units)</div>
+      </div>
+      <div class="project-view-more">View full project →</div>
+    </div>
+    <div class="project-card" onclick="openOverlay('overlay-atpqtp')">
+      <div class="project-tag">L3Harris · Summer 2025</div>
+      <div class="project-title">ATP/QTP Documentation</div>
+      <div class="project-period">DC Motor Cost Reduction Initiative</div>
+      <div class="project-desc">Analyzed test requirements for the DC motor of an unfurlable rib reflector satellite. Identified redundant test steps and streamlined procedures to align with required verification criteria.</div>
+      <div class="project-results">
+        <div class="project-result">95% cost reduction in DC motor production</div>
+        <div class="project-result">Unit cost reduced from ~$200K to ~$10K</div>
+      </div>
+      <div class="project-view-more">View full project →</div>
+    </div>
+    <div class="project-card" onclick="openOverlay('overlay-motormount')">
+      <div class="project-tag">DRACO Rocketry · May 2025 – Present</div>
+      <div class="project-title">Motor Mount Design</div>
+      <div class="project-period">NASA USLI Competition</div>
+      <div class="project-desc">Designed the first removable fin motor mount using 3D-printed components. Modeled in SolidWorks and validated with ANSYS stress and deformation simulations under flight load conditions.</div>
+      <div class="project-results">
+        <div class="project-result">Motor protected through ignition, flight & recovery</div>
+        <div class="project-result">DFM principles reduced cost & improved reliability</div>
+      </div>
+      <div class="project-view-more">View full project →</div>
+    </div>
+    <div class="project-card" onclick="openOverlay('overlay-gmat-angle')">
+      <div class="project-tag">L3Harris · Summer 2024</div>
+      <div class="project-title">GMAT Script — Angle Constraints</div>
+      <div class="project-period">Satellite Lighting & Mission Analysis</div>
+      <div class="project-desc">Generated six GMAT scenarios analyzing how modified initial conditions affect lighting constraint availability for satellite vehicle configurations across critical operational parameters.</div>
+      <div class="project-results">
+        <div class="project-result">Delivered critical mission parameters to the team</div>
+        <div class="project-result">~$10K cost savings via STK-to-GMAT transition</div>
+      </div>
+      <div class="project-view-more">View full project →</div>
+    </div>
+    <div class="project-card" onclick="openOverlay('overlay-linkbudget')">
+      <div class="project-tag">L3Harris · Summer 2024</div>
+      <div class="project-title">GMAT Link Budget Script</div>
+      <div class="project-period">Satellite Communication Feasibility</div>
+      <div class="project-desc">Developed a GMAT script to construct a link budget ensuring feasibility of spacecraft-to-ground-station communications. Calculated all losses and gains across the communication chain.</div>
+      <div class="project-results">
+        <div class="project-result">Enabled validated satellite communication planning</div>
+        <div class="project-result">Contributed to >$50K transition savings</div>
+      </div>
+      <div class="project-view-more">View full project →</div>
+    </div>
+    <div class="project-card" onclick="openOverlay('overlay-3dscanner')">
+      <div class="project-tag">Human Centered Design Lab · 2024–2025</div>
+      <div class="project-title">3D Scanner — FSAE Parts</div>
+      <div class="project-period">CAD-to-Manufacture Discrepancy Analysis</div>
+      <div class="project-desc">Operated the Calibry 3D Scanner to evaluate dimensional discrepancies between CAD models and manufactured FSAE parts. Researched and documented optimized scanning methodologies.</div>
+      <div class="project-results">
+        <div class="project-result">Improved dimensional inspection accuracy</div>
+        <div class="project-result">Created documentation for future volunteers</div>
+      </div>
+      <div class="project-view-more">View full project →</div>
+    </div>
+  </div>
+</section>
+ 
+ 
+<!-- EXPERIENCE OVERLAYS -->
+<div class="project-overlay" id="overlay-exp-l3harris25">
+  <div class="project-detail">
+    <button class="pd-back" onclick="closeOverlay('overlay-exp-l3harris25')">← Back to Experience</button>
+    <div class="pd-tag">L3Harris Technologies · RF Systems & Space and Airborne Operations · Palm Bay, FL</div>
+    <h1 class="pd-title">Systems Engineer Intern</h1>
+    <p class="pd-subtitle">Summer 2025 — Test Engineering, MBSE, Hardware Rework</p>
+    <div class="pd-images">
+		<div class="pd-img-placeholder"><img src="images/unfurlable rib reflector.png" alt="Rib Reflector"></div>  
+		<div class="pd-img-placeholder"><img src="images/pind test set up.png" alt="PIND Test"></div>  
+		<div class="pd-img-placeholder"><img src="images/stk example.png" alt="STK Example"></div>  
+    </div>
+    <div class="pd-grid">
+      <div>
+        <div class="pd-section-label">Overview</div>
+        <p class="pd-text">An experience embedded within the RF Systems and Space and Airborne Operations where I contributed to three major workstreams: Internal Research and Development (IRAD) cost-reduction through ATP/QTP test procedure optimization, Wideband Element Module (WEM) production rework streamlining and the development of reusable MBSE artifacts using CAMEO and DOORS for satellite mission requirements.</p>
+      </div>
+      <div>
+        <div class="pd-section-label">Key Responsibilities</div>
+        <ul class="pd-list">
+          <li>Created ATP/QTP documentation to reduce redundant test operations for DC motor production</li>
+          <li>Designed workflow tracking tools and WOFT cards for WEM rework process</li>
+          <li>Assisted in lab testing: profilometry, PIND testing, Keyence imaging, mechanical inspection</li>
+          <li>Developed reusable MBSE system-level requirements using CAMEO & DOORS</li>
+          <li>Created Use Case Diagrams and Block Definition Diagrams for satellite missions</li>
+          <li>Developed a visual simulation in AGI STK using SOLIS plug-in and MATLAB mission scripts</li>
+          <li>Trained new hires on procedures and optimized task sequencing</li>
+        </ul>
+      </div>
+    </div>
+    <div class="pd-divider"></div>
+    <div class="pd-grid">
+      <div>
+        <div class="pd-section-label">Tools & Skills Used</div>
+        <div class="pd-tools">
+          <span class="pd-tool-tag">CAMEO</span><span class="pd-tool-tag">DOORS</span>
+          <span class="pd-tool-tag">MBSE</span><span class="pd-tool-tag">AGI STK</span>
+          <span class="pd-tool-tag">MATLAB</span><span class="pd-tool-tag">SOLIS Plug-in</span>
+          <span class="pd-tool-tag">Profilometry</span><span class="pd-tool-tag">PIND Testing</span>
+          <span class="pd-tool-tag">Keyence Imaging</span><span class="pd-tool-tag">ESD Handling</span>
+          <span class="pd-tool-tag">Process Documentation</span><span class="pd-tool-tag">Systems Engineering</span>
+        </div>
+      </div>
+      <div>
+        <div class="pd-section-label">Key Outcomes</div>
+        <div class="pd-results-grid" style="margin-top:0">
+          <div class="pd-result-card"><div class="pd-result-num">39</div><div class="pd-result-label">WEM Units Released</div></div>
+          <div class="pd-result-card"><div class="pd-result-num">95%</div><div class="pd-result-label">DC Motor Cost Reduction</div></div>
+        </div>
+      </div>
+    </div>
+    <div class="pd-divider"></div>
+    <div class="pd-section-label">Projects from this Role</div>
+    <div class="pd-linked-projects">
+      <button class="pd-linked-btn" onclick="switchOverlay('overlay-exp-l3harris25','overlay-wem')">→ WEM Work Streamlining</button>
+      <button class="pd-linked-btn" onclick="switchOverlay('overlay-exp-l3harris25','overlay-atpqtp')">→ ATP/QTP Documentation</button>
+    </div>
+    <div class="project-images">
+        <img src="images/cameo mbse.png" alt="CAMEO">
+	<img src="images/radial rib reflector.png" alt="Rib Reflector">
+        <img src="images/vibe test example.png" alt="Vibe Test">
+        <img src="images/example for website.png" alt="ESD Lab">
+        <img src="images/pind test set up.png" alt="PIND Test Set-Up">
+        <img src="images/pind software img.png" alt="PIND Software">
+  </div>
+ </div>
+</div>
+ 
+<div class="project-overlay" id="overlay-exp-l3harris24">
+  <div class="project-detail">
+    <button class="pd-back" onclick="closeOverlay('overlay-exp-l3harris24')">← Back to Experience</button>
+    <div class="pd-tag">L3Harris Technologies · Colorado Springs, CO</div>
+    <h1 class="pd-title">Systems Engineer Intern</h1>
+    <p class="pd-subtitle">Summer 2024 — Orbital Analysis, Mission Scripting, GMAT Transition</p>
+    <div class="pd-images">
+      <img src="images/gmat example.png" alt="GMAT Example">
+      <img src="images/stk example.png" alt="STK Example">
+    </div>
+    <div class="pd-grid">
+      <div>
+        <div class="pd-section-label">Overview</div>
+        <p class="pd-text">First internship focused on satellite mission analysis using GMAT, transitioning workflows away from the costly AGI STK platform. Developed orbital mechanics scripts to evaluate lighting constraints and satellite communication feasibility, contributing directly to mission planning and cost reduction goals.</p>
+      </div>
+      <div>
+        <div class="pd-section-label">Key Responsibilities</div>
+        <ul class="pd-list">
+          <li>Analyzed lighting constraints and vehicle configurations using GMAT scripts</li>
+	<li>Learned GMAT code with poor software documentation, working around MATLAB and Python code knowledge.</li>
+          <li>Generated six mission scenarios evaluating solar exclusion angle, pointing accuracy, and moon exclusion angle</li>
+          <li>Developed a comprehensive link budget to ensure satellite communication feasibility</li>
+          <li>Developed orbital mechanics equations to validate spacecraft pointing direction constraints</li>
+          <li>Contributed to the STK → GMAT transition, reducing company licensing costs</li>
+        </ul>
+      </div>
+    </div>
+    <div class="pd-divider"></div>
+    <div class="pd-grid">
+      <div>
+        <div class="pd-section-label">Tools & Skills Used</div>
+        <div class="pd-tools">
+          <span class="pd-tool-tag">GMAT</span><span class="pd-tool-tag">AGI STK</span>
+          <span class="pd-tool-tag">Orbital Mechanics</span><span class="pd-tool-tag">Mission Analysis</span>
+          <span class="pd-tool-tag">Link Budget</span><span class="pd-tool-tag">Script Automation</span>
+          <span class="pd-tool-tag">Lighting Constraint Analysis</span><span class="pd-tool-tag">Systems Engineering</span>
+        </div>
+      </div>
+      <div>
+        <div class="pd-section-label">Key Outcomes</div>
+        <div class="pd-results-grid" style="margin-top:0">
+          <div class="pd-result-card"><div class="pd-result-num">>$50K</div><div class="pd-result-label">Cost Savings via STK→GMAT</div></div>
+          <div class="pd-result-card"><div class="pd-result-num">6</div><div class="pd-result-label">Mission Scenarios Generated</div></div>
+        </div>
+      </div>
+    </div>
+    <div class="pd-divider"></div>
+    <div class="pd-section-label">Projects from this Role</div>
+    <div class="pd-linked-projects">
+      <button class="pd-linked-btn" onclick="switchOverlay('overlay-exp-l3harris24','overlay-gmat-angle')">→ GMAT Script — Angle Constraints</button>
+      <button class="pd-linked-btn" onclick="switchOverlay('overlay-exp-l3harris24','overlay-linkbudget')">→ GMAT Link Budget Script</button>
+    </div>
+    
+  </div>
+</div>
+ 
+<div class="project-overlay" id="overlay-exp-draco">
+  <div class="project-detail">
+    <button class="pd-back" onclick="closeOverlay('overlay-exp-draco')">← Back to Experience</button>
+    <div class="pd-tag">DRACO Rocketry Team UPRM · NASA USLI Competition · Mayagüez, PR</div>
+    <h1 class="pd-title">Captain, Co-Captain & LV Lead</h1>
+    <p class="pd-subtitle">May 2024 – Present · Previously Launch Vehicle Member (Aug 2023 – May 2024)</p>
+    <div class="pd-images">
+      <div class="pd-img-placeholder"><svg viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="8.5" cy="8.5" r="1.5"/><polyline points="21 15 16 10 5 21"/></svg>Add image here</div>
+      <div class="pd-img-placeholder"><svg viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="8.5" cy="8.5" r="1.5"/><polyline points="21 15 16 10 5 21"/></svg>Add image here</div>
+      <div class="pd-img-placeholder"><svg viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="8.5" cy="8.5" r="1.5"/><polyline points="21 15 16 10 5 21"/></svg>Add image here</div>
+    </div>
+    <div class="pd-grid">
+      <div>
+        <div class="pd-section-label">Overview</div>
+        <p class="pd-text">Progressed from Launch Vehicle Member to Captain, Launch Vehicle Lead, and currently Co-Captain of the DRACO Rocketry Team, competing in NASA’s University Student Launch Initiative (USLI). Began designing, simulating, and manufacturing motor mount components while collaborating across all technical divisions, leading to my transition into team leadership. As Captain, expanded team partnerships through networking, supported new technical leads, and helped drive recovery after a motor CATO five days before a critical competition milestone. As Launch Vehicle Lead, guided members through FEA and CFD practices while developing a new motor mount focused on weight and cost reduction. Currently serving as Co-Captain to support the team’s expansion into more ambitious developments, including airbrakes, camera integration, and performance optimization.</p>
+      </div>
+      <div>
+        <div class="pd-section-label">Roles & Progression</div>
+        <ul class="pd-list">
+           <li><strong style="color:var(--gold-light)">Co-Captain (May 2025–Present):</strong> Supporting team growth and strategic development while advancing ambitious initiatives including airbrake integration, camera systems, performance optimization, and size/cost reduction efforts. Leading improvements in flight simulation capabilities through RocketPy implementation and Monte Carlo simulations to enhance prediction accuracy and design confidence</li>
+  <li><strong style="color:var(--gold-light)">Launch Vehicle Lead (May 2025–Present):</strong> Led structural design, FEA & CFD analysis, and manufacturing efforts for rocket components. Mentored members in simulation methodologies while developing a redesigned motor mount focused on weight reduction, cost optimization, and manufacturability</li>
+  <li><strong style="color:var(--gold-light)">Captain (May 2024–May 2025):</strong> Managed multidisciplinary team operations, competition milestones, pre-flight inspections, and communication with air traffic control. Expanded sponsorship and internship opportunities through networking, supported new technical leads, and guided team recovery following a motor CATO five days before a critical competition milestone</li>
+  <li><strong style="color:var(--gold-light)">Launch Vehicle Member (Aug 2023–May 2024):</strong> Designed, simulated, and manufactured the team’s motor mount while developing material validation documentation and collaborating across technical divisions, contributing to progression into team leadership</li>
+        </ul>
+      </div>
+    </div>
+    <div class="pd-divider"></div>
+    <div class="pd-grid">
+      <div>
+        <div class="pd-section-label">Tools & Skills Used</div>
+        <div class="pd-tools">
+          <span class="pd-tool-tag">SolidWorks</span><span class="pd-tool-tag">ANSYS Mechanical</span>
+          <span class="pd-tool-tag">OpenRocket</span><span class="pd-tool-tag">FEA Simulation</span>
+          <span class="pd-tool-tag">CFD Simulation</span><span class="pd-tool-tag">3D Printing</span>
+          <span class="pd-tool-tag">Design for Manufacturing</span><span class="pd-tool-tag">Project Management</span>
+          <span class="pd-tool-tag">Systems Engineering</span><span class="pd-tool-tag">Pre-flight Inspection</span>
+        </div>
+      </div>
+      <div>
+        <div class="pd-section-label">Key Outcomes</div>
+        <div class="pd-results-grid" style="margin-top:0">
+          <div class="pd-result-card"><div class="pd-result-num">✓</div><div class="pd-result-label">NASA USLI Competition</div></div>
+          <div class="pd-result-card"><div class="pd-result-num">3/3</div><div class="pd-result-label">Ignition · Flight · Recovery</div></div>
+        </div>
+      </div>
+    </div>
+    <div class="pd-divider"></div>
+    <div class="pd-section-label">Projects from this Role</div>
+    <div class="pd-linked-projects">
+      <button class="pd-linked-btn" onclick="switchOverlay('overlay-exp-draco','overlay-motormount')">→ Motor Mount Design</button>
+    </div>
+    <div class="pd-upload-note">📸 <strong>Add your images:</strong> Rocket launch photos, team photos, CAD renders, ANSYS outputs, manufacturing process shots.</div>
+  </div>
+</div>
+ 
+<div class="project-overlay" id="overlay-exp-l3harris-pt">
+  <div class="project-detail">
+    <button class="pd-back" onclick="closeOverlay('overlay-exp-l3harris-pt')">← Back to Experience</button>
+    <div class="pd-tag">L3Harris Technologies · Part-Time · Remote</div>
+    <h1 class="pd-title">Systems Engineer</h1>
+    <p class="pd-subtitle">August 2024 – Present · Continued engagement post-internship</p>
+    <div class="pd-images">
+      <div class="pd-img-placeholder"><svg viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="8.5" cy="8.5" r="1.5"/><polyline points="21 15 16 10 5 21"/></svg>Add image here</div>
+      <div class="pd-img-placeholder"><svg viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="8.5" cy="8.5" r="1.5"/><polyline points="21 15 16 10 5 21"/></svg>Add image here</div>
+    </div>
+    <div class="pd-grid">
+      <div>
+        <div class="pd-section-label">Overview</div>
+        <p class="pd-text">Following both summer internships, was retained by L3Harris in a part-time capacity while continuing undergraduate studies. Used this time to deepen technical expertise in orbital mechanics and achieve formal AGI STK certification at both levels — reinforcing the mission analysis skills developed during the Colorado Springs internship.</p>
+      </div>
+      <div>
+        <div class="pd-section-label">Key Responsibilities</div>
+        <ul class="pd-list">
+          <li>Completed AGI STK Level 1 and Level 2 certification programs</li>
+          <li>Deepened understanding of orbital mechanics and satellite mission planning</li>
+          <li>Continued to support team knowledge of mission analysis tools and workflows</li>
+        </ul>
+      </div>
+    </div>
+    <div class="pd-divider"></div>
+    <div class="pd-grid">
+      <div>
+        <div class="pd-section-label">Tools & Skills Used</div>
+        <div class="pd-tools">
+          <span class="pd-tool-tag">AGI STK</span>
+          <span class="pd-tool-tag">Orbital Mechanics</span>
+          <span class="pd-tool-tag">Mission Planning</span>
+          <span class="pd-tool-tag">Satellite Analysis</span>
+        </div>
+      </div>
+      <div>
+        <div class="pd-section-label">Key Outcomes</div>
+        <div class="pd-results-grid" style="margin-top:0">
+          <div class="pd-result-card"><div class="pd-result-num">Lvl 2</div><div class="pd-result-label">AGI STK Certified</div></div>
+        </div>
+      </div>
+    </div>
+    <div class="pd-upload-note">📸 <strong>Add your images:</strong> STK certification screenshots or any STK visualizations you have.</div>
+  </div>
+</div>
+ 
+<div class="project-overlay" id="overlay-exp-hcdl">
+  <div class="project-detail">
+    <button class="pd-back" onclick="closeOverlay('overlay-exp-hcdl')">← Back to Experience</button>
+    <div class="pd-tag">Human Centered Design Lab · UPRM · Mayagüez, PR</div>
+    <h1 class="pd-title">Volunteer</h1>
+    <p class="pd-subtitle">May 2024 – May 2025 · 3D Scanning & Dimensional Inspection</p>
+    <div class="pd-images">
+      <div class="pd-img-placeholder"><svg viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="8.5" cy="8.5" r="1.5"/><polyline points="21 15 16 10 5 21"/></svg>Add image here</div>
+      <div class="pd-img-placeholder"><svg viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="8.5" cy="8.5" r="1.5"/><polyline points="21 15 16 10 5 21"/></svg>Add image here</div>
+    </div>
+    <div class="pd-grid">
+      <div>
+        <div class="pd-section-label">Overview</div>
+        <p class="pd-text">Volunteered at the Human Centered Design Lab at UPRM, applying 3D scanning technology to evaluate manufacturing accuracy for FSAE Formula SAE competition vehicle parts. Developed scanning strategies and produced documentation to support future lab volunteers and accelerate the FSAE team's design iteration cycle.</p>
+      </div>
+      <div>
+        <div class="pd-section-label">Key Responsibilities</div>
+        <ul class="pd-list">
+          <li>Operated the Calibry 3D Scanner to capture geometry of manufactured FSAE parts</li>
+          <li>Evaluated discrepancies between CAD models and manufactured components</li>
+          <li>Researched and tested optimal scanning preparation methods and positioning strategies</li>
+          <li>Documented findings and procedures to support future volunteers</li>
+        </ul>
+      </div>
+    </div>
+    <div class="pd-divider"></div>
+    <div class="pd-grid">
+      <div>
+        <div class="pd-section-label">Tools & Skills Used</div>
+        <div class="pd-tools">
+          <span class="pd-tool-tag">Calibry 3D Scanner</span>
+          <span class="pd-tool-tag">Point Cloud Analysis</span>
+          <span class="pd-tool-tag">SolidWorks</span>
+          <span class="pd-tool-tag">Dimensional Inspection</span>
+          <span class="pd-tool-tag">Technical Documentation</span>
+        </div>
+      </div>
+      <div>
+        <div class="pd-section-label">Key Outcomes</div>
+        <div class="pd-results-grid" style="margin-top:0">
+          <div class="pd-result-card"><div class="pd-result-num">✓</div><div class="pd-result-label">Improved Inspection Accuracy</div></div>
+          <div class="pd-result-card"><div class="pd-result-num">✓</div><div class="pd-result-label">Documentation for Future Volunteers</div></div>
+        </div>
+      </div>
+    </div>
+    <div class="pd-divider"></div>
+    <div class="pd-section-label">Projects from this Role</div>
+    <div class="pd-linked-projects">
+      <button class="pd-linked-btn" onclick="switchOverlay('overlay-exp-hcdl','overlay-3dscanner')">→ 3D Scanner — FSAE Parts</button>
+    </div>
+    <div class="pd-upload-note">📸 <strong>Add your images:</strong> Calibry scanner photos, scanned part renders, and comparison overlays from your project sheets.</div>
+  </div>
+</div>
+ 
+<div class="project-overlay" id="overlay-exp-cre">
+  <div class="project-detail">
+    <button class="pd-back" onclick="closeOverlay('overlay-exp-cre')">← Back to Experience</button>
+    <div class="pd-tag">CRE – Research & Development Division · FSAE Team UPRM · Mayagüez, PR</div>
+    <h1 class="pd-title">Research Member</h1>
+    <p class="pd-subtitle">August 2023 – January 2024 · Electric Vehicle Research</p>
+    <div class="pd-images">
+      <div class="pd-img-placeholder"><svg viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="8.5" cy="8.5" r="1.5"/><polyline points="21 15 16 10 5 21"/></svg>Add image here</div>
+      <div class="pd-img-placeholder"><svg viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="8.5" cy="8.5" r="1.5"/><polyline points="21 15 16 10 5 21"/></svg>Add image here</div>
+    </div>
+    <div class="pd-grid">
+      <div>
+        <div class="pd-section-label">Overview</div>
+        <p class="pd-text">Joined the Research & Development division of the UPRM Formula SAE team as a first-year member. Conducted in-depth research on the electrification of competition vehicles, specifically focusing on battery system requirements for converting Internal Combustion Engine vehicles to Electric Vehicles — a major strategic initiative for the team's future competition performance.</p>
+      </div>
+      <div>
+        <div class="pd-section-label">Key Responsibilities</div>
+        <ul class="pd-list">
+          <li>Researched battery technology requirements for Formula SAE Electric vehicle performance targets</li>
+          <li>Analyzed energy storage specifications needed for ICE-to-EV conversion</li>
+          <li>Produced weekly progress reports documenting research findings and milestones</li>
+          <li>Developed standardized operating procedures to facilitate team knowledge sharing and collaboration</li>
+        </ul>
+      </div>
+    </div>
+    <div class="pd-divider"></div>
+    <div class="pd-grid">
+      <div>
+        <div class="pd-section-label">Skills Used</div>
+        <div class="pd-tools">
+          <span class="pd-tool-tag">Research & Development</span>
+          <span class="pd-tool-tag">Technical Writing</span>
+          <span class="pd-tool-tag">EV Systems</span>
+          <span class="pd-tool-tag">Battery Technology</span>
+          <span class="pd-tool-tag">Process Documentation</span>
+          <span class="pd-tool-tag">Team Collaboration</span>
+        </div>
+      </div>
+      <div>
+        <div class="pd-section-label">Key Outcomes</div>
+        <div class="pd-results-grid" style="margin-top:0">
+          <div class="pd-result-card"><div class="pd-result-num">✓</div><div class="pd-result-label">EV Battery Research Delivered</div></div>
+          <div class="pd-result-card"><div class="pd-result-num">✓</div><div class="pd-result-label">SOPs Created for Team</div></div>
+        </div>
+      </div>
+    </div>
+    <div class="pd-upload-note">📸 <strong>Add your images:</strong> FSAE team photos, research presentation slides, or any vehicle photos.</div>
+  </div>
+</div>
+ 
+<!-- EDUCATION -->
+<section id="education">
+  <p class="section-label">Academic Background</p>
+  <h2 class="section-title">Education</h2>
+  <div class="edu-block">
+    <div>
+      <div class="edu-degree">Bachelor of Science<br>Mechanical Engineering</div>
+      <div class="edu-uni">University of Puerto Rico – Mayagüez</div>
+      <div class="edu-detail">Expected Graduation: June 2028</div>
+      <div class="edu-certs-title">Certifications & Training</div>
+      <ul class="cert-list">
+        <li>AGI Systems Tool Kit (STK) — Level 1 & Level 2</li>
+        <li>Microsoft Specialist Certification</li>
+        <li>ESD and Hardware Handling</li>
+        <li>CAMEO & DOORS (MBSE Tooling)</li>
+      </ul>
+    </div>
+    <div class="edu-gpa-card">
+      <div class="edu-gpa-num">3.52</div>
+      <div class="edu-gpa-label">Cumulative GPA</div>
+    </div>
+  </div>
+</section>
+ 
+<!-- CONTACT -->
+<section id="contact">
+  <p class="section-label">Get in Touch</p>
+  <h2 class="section-title">Let's Connect</h2>
+  <p class="contact-sub">Seeking internships and co-ops in rocketry research, simulation, design analysis, or component testing. Open to opportunities starting Summer 2026.</p>
+  <div class="contact-links">
+    <a href="mailto:alexandra.rivera58@upr.edu" class="contact-link"><svg viewBox="0 0 24 24"><path d="M20 4H4c-1.1 0-2 .9-2 2v12c0 1.1.9 2 2 2h16c1.1 0 2-.9 2-2V6c0-1.1-.9-2-2-2zm0 4-8 5-8-5V6l8 5 8-5v2z"/></svg>alexandra.rivera58@upr.edu</a>
+    <a href="https://www.linkedin.com/in/alexandra-rivera-m" target="_blank" class="contact-link"><svg viewBox="0 0 24 24"><path d="M20.447 20.452h-3.554v-5.569c0-1.328-.027-3.037-1.852-3.037-1.853 0-2.136 1.445-2.136 2.939v5.667H9.351V9h3.414v1.561h.046c.477-.9 1.637-1.85 3.37-1.85 3.601 0 4.267 2.37 4.267 5.455v6.286zM5.337 7.433a2.062 2.062 0 0 1-2.063-2.065 2.064 2.064 0 1 1 2.063 2.065zm1.782 13.019H3.555V9h3.564v11.452zM22.225 0H1.771C.792 0 0 .774 0 1.729v20.542C0 23.227.792 24 1.771 24h20.451C23.2 24 24 23.227 24 22.271V1.729C24 .774 23.2 0 22.222 0h.003z"/></svg>LinkedIn</a>
+    <a href="tel:9394390426" class="contact-link"><svg viewBox="0 0 24 24"><path d="M6.6 10.8c1.4 2.8 3.8 5.1 6.6 6.6l2.2-2.2c.3-.3.7-.4 1-.2 1.1.4 2.3.6 3.6.6.6 0 1 .4 1 1V20c0 .6-.4 1-1 1-9.4 0-17-7.6-17-17 0-.6.4-1 1-1h3.5c.6 0 1 .4 1 1 0 1.3.2 2.5.6 3.6.1.3 0 .7-.2 1L6.6 10.8z"/></svg>(939) 439-0426</a>
+  </div>
+</section>
+</main>
+ 
+<footer>© 2025 Alexandra S. Rivera Méndez · Mechanical Engineering · UPRM</footer>
+ 
+<script>
+// ── OVERLAY LOGIC ───────────────────────────────────────────
+function openOverlay(id) {
+  document.getElementById(id).classList.add('open');
+  document.body.style.overflow = 'hidden';
+  window.scrollTo(0,0);
+}
+function closeOverlay(id) {
+  document.getElementById(id).classList.remove('open');
+  document.body.style.overflow = '';
+}
+function closeAllOverlays() {
+  document.querySelectorAll('.project-overlay').forEach(o => o.classList.remove('open'));
+  document.body.style.overflow = '';
+}
+function switchOverlay(fromId, toId) {
+  document.getElementById(fromId).classList.remove('open');
+  const target = document.getElementById(toId);
+  target.classList.add('open');
+  target.scrollTo(0, 0);
+  target.querySelector('.project-detail').scrollTop = 0;
+}
+document.addEventListener('keydown', e => { if (e.key === 'Escape') closeAllOverlays(); });
+ 
+// ── CANVAS ──────────────────────────────────────────────────
+const canvas = document.getElementById('space-canvas');
+const ctx = canvas.getContext('2d');
+function resize() { canvas.width = window.innerWidth; canvas.height = window.innerHeight; }
+resize();
+window.addEventListener('resize', resize);
+ 
+const STAR_COUNT = 320;
+const stars = Array.from({ length: STAR_COUNT }, () => ({
+  x: Math.random(), y: Math.random(),
+  r: Math.random() * 1.2 + 0.2,
+  alpha: Math.random() * 0.6 + 0.1,
+  twinkleSpeed: Math.random() * 0.008 + 0.002,
+  twinkleOffset: Math.random() * Math.PI * 2
+}));
+ 
+const shootingStars = [];
+function spawnShootingStar() {
+  shootingStars.push({ x: Math.random()*canvas.width, y: Math.random()*canvas.height*0.5, len: Math.random()*120+60, speed: Math.random()*6+4, angle: Math.PI/5+(Math.random()-0.5)*0.3, alpha:0, life:0, maxLife: Math.random()*40+30 });
+}
+setInterval(spawnShootingStar, 2800);
+ 
+const satellites = [
+  { cx:0.5, cy:0.28, rx:0.38, ry:0.08, angle:0, speed:0.0004, tilt:-0.22 },
+  { cx:0.5, cy:0.55, rx:0.44, ry:0.1, angle:Math.PI, speed:0.00025, tilt:0.18 },
+  { cx:0.5, cy:0.72, rx:0.32, ry:0.06, angle:Math.PI*0.7, speed:0.0006, tilt:0.12 }
+];
+ 
+function drawNebula(ctx,W,H) {
+  const clouds=[{x:0.15,y:0.25,rx:0.22,ry:0.14,color:'rgba(100,40,180,0.045)'},{x:0.75,y:0.15,rx:0.28,ry:0.16,color:'rgba(80,20,160,0.038)'},{x:0.5,y:0.6,rx:0.35,ry:0.2,color:'rgba(120,50,200,0.03)'},{x:0.88,y:0.7,rx:0.18,ry:0.22,color:'rgba(60,10,130,0.04)'},{x:0.3,y:0.8,rx:0.2,ry:0.12,color:'rgba(90,30,170,0.032)'}];
+  for(const c of clouds){const g=ctx.createRadialGradient(c.x*W,c.y*H,0,c.x*W,c.y*H,Math.max(c.rx*W,c.ry*H));g.addColorStop(0,c.color);g.addColorStop(1,'rgba(0,0,0,0)');ctx.save();ctx.scale(1,c.ry/c.rx);ctx.beginPath();ctx.arc(c.x*W,(c.y*H)*(c.rx/c.ry),c.rx*W,0,Math.PI*2);ctx.fillStyle=g;ctx.globalAlpha=1;ctx.fill();ctx.restore();}
+}
+ 
+const DRACO_STARS = [
+  {x:0.72,y:0.09,r:2.2,name:'Eltanin'},{x:0.76,y:0.12,r:1.7,name:'Rastaban'},
+  {x:0.70,y:0.14,r:1.5},{x:0.74,y:0.16,r:1.4},
+  {x:0.67,y:0.18,r:1.2},{x:0.62,y:0.22,r:1.4,name:'Grumium'},
+  {x:0.57,y:0.20,r:1.1},{x:0.52,y:0.17,r:1.2},
+  {x:0.47,y:0.20,r:1.1},{x:0.44,y:0.26,r:1.2},
+  {x:0.41,y:0.32,r:1.4,name:'Altais'},
+  {x:0.46,y:0.38,r:1.0},{x:0.52,y:0.42,r:1.1,name:'Aldhibah'},
+  {x:0.58,y:0.40,r:1.0},{x:0.63,y:0.36,r:1.1}
+];
+const DRACO_LINES=[[0,1],[1,3],[3,2],[2,0],[2,4],[4,5],[5,6],[6,7],[7,8],[8,9],[9,10],[10,11],[11,12],[12,13],[13,14]];
+ 
+// MARS
+const marsCanvas=document.createElement('canvas');
+const marsSize=200; marsCanvas.width=marsSize*2; marsCanvas.height=marsSize*2;
+const mrsctx=marsCanvas.getContext('2d');
+function buildMars(){
+  const cx=marsSize,cy=marsSize,r=marsSize*0.72;
+  const base=mrsctx.createRadialGradient(cx-r*0.28,cy-r*0.28,r*0.04,cx,cy,r);
+  base.addColorStop(0,'#c1440e');base.addColorStop(0.25,'#a83208');base.addColorStop(0.55,'#7a2005');base.addColorStop(0.82,'#4a1002');base.addColorStop(1,'#1a0501');
+  mrsctx.beginPath();mrsctx.arc(cx,cy,r,0,Math.PI*2);mrsctx.fillStyle=base;mrsctx.fill();
+  mrsctx.save();mrsctx.beginPath();mrsctx.arc(cx,cy,r,0,Math.PI*2);mrsctx.clip();
+  const patches=[{x:cx-r*0.20,y:cy-r*0.10,rx:r*0.30,ry:r*0.22,color:'rgba(80,18,4,0.38)'},{x:cx+r*0.30,y:cy+r*0.20,rx:r*0.25,ry:r*0.18,color:'rgba(70,15,3,0.30)'},{x:cx-r*0.40,y:cy+r*0.30,rx:r*0.22,ry:r*0.16,color:'rgba(90,20,5,0.25)'},{x:cx+r*0.10,y:cy-r*0.35,rx:r*0.28,ry:r*0.14,color:'rgba(60,12,2,0.28)'},{x:cx-r*0.05,y:cy+r*0.40,rx:r*0.35,ry:r*0.12,color:'rgba(100,25,6,0.22)'}];
+  for(const p of patches){mrsctx.save();mrsctx.translate(p.x,p.y);mrsctx.scale(p.rx,p.ry);const pg=mrsctx.createRadialGradient(0,0,0,0,0,1);pg.addColorStop(0,p.color);pg.addColorStop(1,'rgba(0,0,0,0)');mrsctx.beginPath();mrsctx.arc(0,0,1,0,Math.PI*2);mrsctx.fillStyle=pg;mrsctx.fill();mrsctx.restore();}
+  const om=mrsctx.createRadialGradient(cx-r*0.25,cy-r*0.20,0,cx-r*0.25,cy-r*0.20,r*0.18);om.addColorStop(0,'rgba(200,90,30,0.28)');om.addColorStop(1,'rgba(200,90,30,0)');mrsctx.beginPath();mrsctx.arc(cx-r*0.25,cy-r*0.20,r*0.18,0,Math.PI*2);mrsctx.fillStyle=om;mrsctx.fill();
+  mrsctx.save();mrsctx.translate(cx+r*0.05,cy+r*0.05);mrsctx.rotate(-0.15);const vm=mrsctx.createLinearGradient(0,-r*0.04,0,r*0.04);vm.addColorStop(0,'rgba(50,10,2,0)');vm.addColorStop(0.5,'rgba(50,10,2,0.38)');vm.addColorStop(1,'rgba(50,10,2,0)');mrsctx.fillStyle=vm;mrsctx.fillRect(-r*0.48,-r*0.04,r*0.96,r*0.08);mrsctx.restore();
+  const nc=mrsctx.createRadialGradient(cx,cy-r*0.88,0,cx,cy-r*0.80,r*0.25);nc.addColorStop(0,'rgba(240,220,210,0.75)');nc.addColorStop(0.5,'rgba(220,200,190,0.40)');nc.addColorStop(1,'rgba(200,180,170,0)');mrsctx.beginPath();mrsctx.arc(cx,cy,r,0,Math.PI*2);mrsctx.fillStyle=nc;mrsctx.fill();
+  const sc2=mrsctx.createRadialGradient(cx,cy+r*0.88,0,cx,cy+r*0.80,r*0.18);sc2.addColorStop(0,'rgba(240,220,210,0.60)');sc2.addColorStop(1,'rgba(200,180,170,0)');mrsctx.beginPath();mrsctx.arc(cx,cy,r,0,Math.PI*2);mrsctx.fillStyle=sc2;mrsctx.fill();
+  const term=mrsctx.createRadialGradient(cx+r*0.5,cy,0,cx,cy,r);term.addColorStop(0,'rgba(5,1,0,0)');term.addColorStop(0.6,'rgba(5,1,0,0.10)');term.addColorStop(0.85,'rgba(5,1,0,0.55)');term.addColorStop(1,'rgba(5,1,0,0.88)');mrsctx.beginPath();mrsctx.arc(cx,cy,r,0,Math.PI*2);mrsctx.fillStyle=term;mrsctx.fill();
+  const atm=mrsctx.createRadialGradient(cx,cy,r*0.90,cx,cy,r);atm.addColorStop(0,'rgba(210,120,60,0)');atm.addColorStop(0.6,'rgba(210,120,60,0.10)');atm.addColorStop(1,'rgba(230,150,80,0.26)');mrsctx.beginPath();mrsctx.arc(cx,cy,r,0,Math.PI*2);mrsctx.fillStyle=atm;mrsctx.fill();
+  const spec=mrsctx.createRadialGradient(cx-r*0.32,cy-r*0.32,0,cx-r*0.18,cy-r*0.18,r*0.40);spec.addColorStop(0,'rgba(255,200,160,0.16)');spec.addColorStop(1,'rgba(255,200,160,0)');mrsctx.beginPath();mrsctx.arc(cx,cy,r,0,Math.PI*2);mrsctx.fillStyle=spec;mrsctx.fill();
+  mrsctx.restore();
+}
+buildMars();
+ 
+// MOON
+const moonCanvas=document.createElement('canvas');
+const moonSize=80; moonCanvas.width=moonSize*2; moonCanvas.height=moonSize*2;
+const mctx=moonCanvas.getContext('2d');
+function buildMoon(){
+  const cx=moonSize,cy=moonSize,r=moonSize*0.70;
+  const base=mctx.createRadialGradient(cx-r*0.22,cy-r*0.22,r*0.04,cx,cy,r);
+  base.addColorStop(0,'#b0aac0');base.addColorStop(0.4,'#807890');base.addColorStop(0.75,'#50485e');base.addColorStop(1,'#1a1425');
+  mctx.beginPath();mctx.arc(cx,cy,r,0,Math.PI*2);mctx.fillStyle=base;mctx.fill();
+  mctx.save();mctx.beginPath();mctx.arc(cx,cy,r,0,Math.PI*2);mctx.clip();
+  const craters=[{x:cx-r*0.28,y:cy-r*0.18,r:r*0.14},{x:cx+r*0.22,y:cy+r*0.24,r:r*0.18},{x:cx-r*0.10,y:cy+r*0.38,r:r*0.10},{x:cx+r*0.40,y:cy-r*0.10,r:r*0.09},{x:cx-r*0.44,y:cy+r*0.28,r:r*0.08},{x:cx+r*0.10,y:cy-r*0.40,r:r*0.11}];
+  for(const c of craters){mctx.beginPath();mctx.arc(c.x,c.y,c.r,0,Math.PI*2);mctx.fillStyle='rgba(15,10,28,0.45)';mctx.fill();mctx.beginPath();mctx.arc(c.x-c.r*0.2,c.y-c.r*0.2,c.r*0.85,0,Math.PI*2);mctx.strokeStyle='rgba(180,170,200,0.22)';mctx.lineWidth=1.5;mctx.stroke();}
+  const term=mctx.createRadialGradient(cx+r*0.55,cy,0,cx,cy,r);term.addColorStop(0,'rgba(5,2,15,0)');term.addColorStop(0.55,'rgba(5,2,15,0.15)');term.addColorStop(0.82,'rgba(5,2,15,0.55)');term.addColorStop(1,'rgba(5,2,15,0.85)');mctx.beginPath();mctx.arc(cx,cy,r,0,Math.PI*2);mctx.fillStyle=term;mctx.fill();
+  mctx.restore();
+  const glow=mctx.createRadialGradient(cx,cy,r*0.85,cx,cy,r*1.15);glow.addColorStop(0,'rgba(200,190,220,0)');glow.addColorStop(1,'rgba(200,190,220,0.10)');mctx.beginPath();mctx.arc(cx,cy,r*1.15,0,Math.PI*2);mctx.fillStyle=glow;mctx.fill();
+}
+buildMoon();
+let moonAngle=0.8;
+const MOON_ORBIT_R=marsSize*1.52;
+ 
+function drawSatelliteBody(x,y,size,alpha,rotation){
+  ctx.save();ctx.globalAlpha=alpha;ctx.translate(x,y);ctx.rotate(rotation||0);
+  const glow=ctx.createRadialGradient(0,0,0,0,0,size*5);glow.addColorStop(0,'rgba(167,139,250,0.18)');glow.addColorStop(1,'rgba(167,139,250,0)');ctx.beginPath();ctx.arc(0,0,size*5,0,Math.PI*2);ctx.fillStyle=glow;ctx.globalAlpha=alpha*0.7;ctx.fill();ctx.globalAlpha=alpha;
+  ctx.fillStyle='#cdd0e0';ctx.fillRect(-size*1.6,-size*0.55,size*3.2,size*1.1);
+  ctx.fillStyle='rgba(139,92,246,0.5)';ctx.fillRect(-size*1.6,-size*0.1,size*3.2,size*0.2);
+  // Deep blue solar panels
+  ctx.fillStyle='#0a2a6e';ctx.fillRect(-size*5.2,-size*0.45,size*3.2,size*0.9);ctx.fillRect(size*2.0,-size*0.45,size*3.2,size*0.9);
+  ctx.fillStyle='rgba(30,80,180,0.25)';ctx.fillRect(-size*5.2,-size*0.45,size*3.2,size*0.9);ctx.fillRect(size*2.0,-size*0.45,size*3.2,size*0.9);
+  ctx.strokeStyle='rgba(5,15,50,0.7)';ctx.lineWidth=0.7;
+  for(let i=1;i<4;i++){ctx.beginPath();ctx.moveTo(-size*5.2+i*(size*3.2/4),-size*0.45);ctx.lineTo(-size*5.2+i*(size*3.2/4),size*0.45);ctx.stroke();ctx.beginPath();ctx.moveTo(size*2.0+i*(size*3.2/4),-size*0.45);ctx.lineTo(size*2.0+i*(size*3.2/4),size*0.45);ctx.stroke();}
+  ctx.beginPath();ctx.moveTo(-size*5.2,0);ctx.lineTo(-size*2.0,0);ctx.stroke();ctx.beginPath();ctx.moveTo(size*2.0,0);ctx.lineTo(size*5.2,0);ctx.stroke();
+  ctx.strokeStyle='#8890aa';ctx.lineWidth=1.2;ctx.beginPath();ctx.moveTo(-size*2.0,0);ctx.lineTo(-size*1.6,0);ctx.stroke();ctx.beginPath();ctx.moveTo(size*1.6,0);ctx.lineTo(size*2.0,0);ctx.stroke();
+  ctx.strokeStyle='#c4b5fd';ctx.lineWidth=1.0;ctx.beginPath();ctx.moveTo(0,-size*0.55);ctx.lineTo(0,-size*2.5);ctx.stroke();ctx.beginPath();ctx.arc(0,-size*2.5,size*0.55,Math.PI,Math.PI*2);ctx.stroke();
+  ctx.strokeStyle='rgba(196,181,253,0.45)';ctx.lineWidth=0.6;ctx.beginPath();ctx.moveTo(0,-size*2.5);ctx.lineTo(-size*0.4,-size*2.1);ctx.stroke();ctx.beginPath();ctx.moveTo(0,-size*2.5);ctx.lineTo(size*0.4,-size*2.1);ctx.stroke();
+  if(Math.floor(Date.now()/900)%2===0){ctx.beginPath();ctx.arc(0,-size*2.5,size*0.22,0,Math.PI*2);ctx.fillStyle='#c4b5fd';ctx.globalAlpha=alpha*0.95;ctx.fill();}
+  ctx.restore();
+}
+ 
+let t=0;
+function animate(){
+  requestAnimationFrame(animate);t++;
+  const W=canvas.width,H=canvas.height;
+  ctx.clearRect(0,0,W,H);
+  drawNebula(ctx,W,H);
+ 
+  // Mars
+  const MarsR=marsSize*0.72,marsx=W*0.865,marsy=H*0.80;
+  moonAngle+=0.0006;
+  const moonx=marsx+Math.cos(moonAngle)*MOON_ORBIT_R*0.88;
+  const moony=marsy+Math.sin(moonAngle)*MOON_ORBIT_R*0.40;
+  ctx.save();ctx.translate(marsx,marsy);ctx.scale(1,0.46);ctx.beginPath();ctx.ellipse(0,0,MOON_ORBIT_R*0.88,MOON_ORBIT_R*0.88,0,0,Math.PI*2);ctx.strokeStyle='rgba(196,181,253,0.07)';ctx.lineWidth=0.6;ctx.setLineDash([3,9]);ctx.stroke();ctx.setLineDash([]);ctx.restore();
+  const marsHaze=ctx.createRadialGradient(marsx,marsy,MarsR*0.88,marsx,marsy,MarsR*1.42);marsHaze.addColorStop(0,'rgba(200,80,30,0)');marsHaze.addColorStop(1,'rgba(200,80,30,0.07)');ctx.beginPath();ctx.arc(marsx,marsy,MarsR*1.42,0,Math.PI*2);ctx.fillStyle=marsHaze;ctx.globalAlpha=1;ctx.fill();
+  const moonBehind=Math.sin(moonAngle)>0;
+  if(!moonBehind){ctx.globalAlpha=0.70;ctx.drawImage(moonCanvas,moonx-moonSize,moony-moonSize,moonSize*2,moonSize*2);}
+  ctx.globalAlpha=0.72;ctx.drawImage(marsCanvas,marsx-marsSize,marsy-marsSize,marsSize*2,marsSize*2);ctx.globalAlpha=1;
+  if(moonBehind){ctx.globalAlpha=0.70;ctx.drawImage(moonCanvas,moonx-moonSize,moony-moonSize,moonSize*2,moonSize*2);ctx.globalAlpha=1;}
+ 
+  // Stars
+  for(const s of stars){const tw=Math.sin(t*s.twinkleSpeed+s.twinkleOffset)*0.3+0.7;ctx.globalAlpha=s.alpha*tw;ctx.fillStyle=s.alpha<0.3?'#d8d0ff':'#ffffff';ctx.beginPath();ctx.arc(s.x*W,s.y*H,s.r,0,Math.PI*2);ctx.fill();}
+ 
+  // DRACO — enhanced shimmer
+  ctx.globalAlpha=1;
+  for(const[a,b]of DRACO_LINES){
+    const sa=DRACO_STARS[a],sb=DRACO_STARS[b];
+    const linePulse=Math.sin(t*0.012+a*0.8)*0.12+0.18;
+    ctx.strokeStyle=`rgba(196,181,253,${linePulse})`;ctx.lineWidth=0.9;
+    ctx.beginPath();ctx.moveTo(sa.x*W,sa.y*H);ctx.lineTo(sb.x*W,sb.y*H);ctx.stroke();
+  }
+  for(const ds of DRACO_STARS){
+    const tw=Math.sin(t*0.018+ds.x*12)*0.4+0.6;
+    const pulseR=ds.r*(1+Math.sin(t*0.015+ds.x*8)*0.25);
+    // outer shimmer ring
+    const ring=ctx.createRadialGradient(ds.x*W,ds.y*H,0,ds.x*W,ds.y*H,pulseR*9);
+    ring.addColorStop(0,`rgba(196,181,253,${0.22*tw})`);
+    ring.addColorStop(0.4,`rgba(167,139,250,${0.12*tw})`);
+    ring.addColorStop(1,'rgba(139,92,246,0)');
+    ctx.beginPath();ctx.arc(ds.x*W,ds.y*H,pulseR*9,0,Math.PI*2);ctx.fillStyle=ring;ctx.globalAlpha=1;ctx.fill();
+    // mid glow
+    const mg=ctx.createRadialGradient(ds.x*W,ds.y*H,0,ds.x*W,ds.y*H,pulseR*4);
+    mg.addColorStop(0,`rgba(220,210,255,${0.7*tw})`);mg.addColorStop(1,'rgba(196,181,253,0)');
+    ctx.beginPath();ctx.arc(ds.x*W,ds.y*H,pulseR*4,0,Math.PI*2);ctx.fillStyle=mg;ctx.globalAlpha=1;ctx.fill();
+    // bright core
+    ctx.globalAlpha=tw;ctx.beginPath();ctx.arc(ds.x*W,ds.y*H,pulseR,0,Math.PI*2);ctx.fillStyle='#ffffff';ctx.fill();
+    // named star cross-sparkle
+    if(ds.name){
+      const sp=Math.sin(t*0.02+ds.x*5)*0.5+0.5;
+      ctx.strokeStyle=`rgba(255,255,255,${sp*0.6})`;ctx.lineWidth=0.6;ctx.globalAlpha=1;
+      const arm=pulseR*5;
+      ctx.beginPath();ctx.moveTo(ds.x*W-arm,ds.y*H);ctx.lineTo(ds.x*W+arm,ds.y*H);ctx.stroke();
+      ctx.beginPath();ctx.moveTo(ds.x*W,ds.y*H-arm);ctx.lineTo(ds.x*W,ds.y*H+arm);ctx.stroke();
+    }
+  }
+ 
+  // Satellites
+  for(const sat of satellites){
+    ctx.save();ctx.translate(sat.cx*W,sat.cy*H);ctx.rotate(sat.tilt);ctx.beginPath();ctx.ellipse(0,0,sat.rx*W,sat.ry*H,0,0,Math.PI*2);ctx.strokeStyle='rgba(167,139,250,0.13)';ctx.lineWidth=0.8;ctx.setLineDash([5,10]);ctx.stroke();ctx.setLineDash([]);ctx.restore();
+    sat.angle+=sat.speed;
+    const rawX=Math.cos(sat.angle)*sat.rx*W,rawY=Math.sin(sat.angle)*sat.ry*H;
+    const cosT=Math.cos(sat.tilt),sinT=Math.sin(sat.tilt);
+    const ox=rawX*cosT-rawY*sinT+sat.cx*W,oy=rawX*sinT+rawY*cosT+sat.cy*H;
+    const rotation=Math.atan2(Math.cos(sat.angle)*sat.ry*H*cosT+Math.sin(sat.angle)*sat.rx*W*sinT,-Math.sin(sat.angle)*sat.rx*W*cosT+Math.cos(sat.angle)*sat.ry*H*sinT)+Math.PI/2;
+    drawSatelliteBody(ox,oy,7,0.78,rotation);
+  }
+ 
+  // Shooting stars
+  for(let i=shootingStars.length-1;i>=0;i--){
+    const s=shootingStars[i];s.life++;const progress=s.life/s.maxLife;
+    s.alpha=progress<0.15?progress/0.15:1-(progress-0.15)/0.85;
+    s.x+=Math.cos(s.angle)*s.speed;s.y+=Math.sin(s.angle)*s.speed;
+    const tailX=s.x-Math.cos(s.angle)*s.len,tailY=s.y-Math.sin(s.angle)*s.len;
+    const grad=ctx.createLinearGradient(tailX,tailY,s.x,s.y);
+    grad.addColorStop(0,'rgba(196,181,253,0)');grad.addColorStop(0.55,`rgba(196,181,253,${s.alpha*0.4})`);grad.addColorStop(1,`rgba(255,255,255,${s.alpha})`);
+    ctx.beginPath();ctx.moveTo(tailX,tailY);ctx.lineTo(s.x,s.y);ctx.strokeStyle=grad;ctx.lineWidth=2;ctx.globalAlpha=1;ctx.stroke();
+    const tg=ctx.createRadialGradient(s.x,s.y,0,s.x,s.y,9);tg.addColorStop(0,`rgba(255,255,255,${s.alpha*0.85})`);tg.addColorStop(0.4,`rgba(196,181,253,${s.alpha*0.3})`);tg.addColorStop(1,'rgba(196,181,253,0)');
+    ctx.beginPath();ctx.arc(s.x,s.y,9,0,Math.PI*2);ctx.fillStyle=tg;ctx.globalAlpha=1;ctx.fill();
+    if(s.life>=s.maxLife)shootingStars.splice(i,1);
+  }
+  ctx.globalAlpha=1;
+}
+animate();
+</script>
+</body>
+</html>
